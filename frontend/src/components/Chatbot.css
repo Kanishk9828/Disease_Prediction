@@ -1,0 +1,65 @@
+.chatbox-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 30px auto;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+  }
+  
+  .chatbox-title {
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #007bff;
+    text-align: center;
+  }
+  
+  .chatbox-messages {
+    height: 320px;
+    overflow-y: auto;
+    background: #f9f9f9;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  
+  .chatbox-message {
+    margin: 6px 0;
+    padding: 8px 10px;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+  
+  .chatbox-message.user {
+    text-align: right;
+    background: #e0f7fa;
+  }
+  
+  .chatbox-message.bot {
+    text-align: left;
+    background: #e8f5e9;
+  }
+  
+  .chatbox-input {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .chatbox-input input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  .chatbox-input button {
+    padding: 8px 15px;
+    border: none;
+    background: #28a745;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  

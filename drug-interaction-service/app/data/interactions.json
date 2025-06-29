@@ -1,0 +1,10 @@
+{
+    "aspirin": {
+      "warfarin": "Increased risk of bleeding",
+      "ibuprofen": "Stomach ulcers or bleeding risk"
+    },
+    "ibuprofen": {
+      "aspirin": "Stomach ulcers or bleeding risk"
+    }
+  }
+  

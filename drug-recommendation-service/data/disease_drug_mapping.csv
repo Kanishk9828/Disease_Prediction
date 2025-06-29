@@ -1,0 +1,678 @@
+Disease,Drug_1,Drug_2,Drug_3
+Malaria,Artemether,Chloroquine,Paracetamol
+Typhoid,Ciprofloxacin,Azithromycin,Dexamethasone
+Heart attack,Nitroglycerin,Aspirin,Atorvastatin
+Dengue,Paracetamol,ORS,Acetaminophen
+Diabetes,Insulin,Metformin,Glipizide
+Covid-19,Remdesivir,Dexamethasone,Ivermectin
+Positionitis,Sertraline,Albuterol,Sumatriptan
+COVID-19,Interferon,Cetirizine,Coal tar
+Iitis,Levodopa,Chloramphenicol,Sumatriptan
+Justitis,Interferon,Nitrofurantoin,Donepezil
+Gastritis,Methotrexate,Lamotrigine,Zidovudine
+Practiceitis,Prednisone,Benzathine penicillin,Methotrexate
+Footitis,Prednisone,Isotretinoin,Coal tar
+Carditis,Levodopa,Allopurinol,Methotrexate
+Budgetitis,Prednisone,Albuterol,Sertraline
+Airitis,Nitrofurantoin,Zidovudine,Cetirizine
+Caritis,Metronidazole,Coal tar,Prednisone
+Hearitis,Levodopa,Acyclovir,Nitrofurantoin
+Attackitis,Rifampicin,Omeprazole,Coal tar
+Matteritis,Metronidazole,Prednisone,Hydrocortisone
+Howitis,Mebendazole,Metronidazole,Acyclovir
+Collectionitis,Allopurinol,Nitrofurantoin,Losartan
+Tooitis,Albuterol,Lamotrigine,Prednisone
+Oilitis,Donepezil,Fluoxetine,Isotretinoin
+Drugitis,Benzathine penicillin,Chloramphenicol,Orlistat
+Environmentitis,Omeprazole,Coal tar,Benzathine penicillin
+Againitis,Methotrexate,Albuterol,Orlistat
+Thoseitis,Rifampicin,Tenofovir,Acyclovir
+Timeitis,Isotretinoin,Prednisone,Levodopa
+Beautifulitis,Prednisone,Metronidazole,Isotretinoin
+Establishitis,Interferon,Fluoxetine,Hydrocortisone
+Anyoneitis,Prednisone,Donepezil,Zidovudine
+Responseitis,Albuterol,Zidovudine,Rifampicin
+Styleitis,Donepezil,Cetirizine,Sumatriptan
+Okitis,Ibuprofen,Nitrofurantoin,Benzathine penicillin
+Boarditis,Acyclovir,Donepezil,Lamotrigine
+Resultitis,Acyclovir,Losartan,Methotrexate
+Wifeitis,Fluoxetine,Donepezil,Cetirizine
+Lifeitis,Metronidazole,Cetirizine,Sumatriptan
+Cancer,Methotrexate,Benzathine penicillin,Allopurinol
+Scabies,Vancomycin,Metronidazole,Losartan
+Stroke,Benzathine penicillin,Losartan,Chloramphenicol
+Frontitis,Omeprazole,Albuterol,Losartan
+Doctoritis,Nitrofurantoin,Ibuprofen,Benzathine penicillin
+Learnitis,Remdesivir,Tenofovir,Vancomycin
+Noneitis,Zidovudine,Vancomycin,Ibuprofen
+Necessaryitis,Levodopa,Sumatriptan,Hydrocortisone
+Migraine,Omeprazole,Allopurinol,Metronidazole
+Meningitis,Sertraline,Levodopa,Ibuprofen
+Becomeitis,Metronidazole,Coal tar,Omeprazole
+Mustitis,Cetirizine,Donepezil,Zidovudine
+Lawitis,Allopurinol,Lamotrigine,Prednisone
+Marriageitis,Cetirizine,Zidovudine,Omeprazole
+Benefititis,Clopidogrel,Donepezil,Rifampicin
+Agoitis,Zidovudine,Chloramphenicol,Interferon
+Sheitis,Coal tar,Losartan,Acyclovir
+Someitis,Rifampicin,Levodopa,Interferon
+Mritis,Allopurinol,Donepezil,Interferon
+Baritis,Lamotrigine,Chloramphenicol,Methotrexate
+Seemitis,Levodopa,Coal tar,Amoxicillin
+Thinkitis,Tenofovir,Ibuprofen,Cetirizine
+Eveningitis,Rifampicin,Remdesivir,Hydrocortisone
+Changeitis,Omeprazole,Vancomycin,Metronidazole
+Scienceitis,Nitrofurantoin,Isotretinoin,Metronidazole
+Aboveitis,Allopurinol,Chloramphenicol,Mebendazole
+Tableitis,Interferon,Zidovudine,Levodopa
+Wateritis,Rifampicin,Amoxicillin,Allopurinol
+Fightitis,Coal tar,Mebendazole,Ibuprofen
+Throughoutitis,Hydrocortisone,Isotretinoin,Tenofovir
+Societyitis,Vancomycin,Amoxicillin,Chloramphenicol
+Cityitis,Hydrocortisone,Lamotrigine,Vancomycin
+Approachitis,Zidovudine,Amoxicillin,Losartan
+Obesity,Donepezil,Clopidogrel,Benzathine penicillin
+Intoitis,Acyclovir,Lamotrigine,Nitrofurantoin
+Industryitis,Metronidazole,Sertraline,Lamotrigine
+Spaceitis,Mebendazole,Cetirizine,Amoxicillin
+Specificitis,Isotretinoin,Losartan,Amoxicillin
+Stepitis,Remdesivir,Benzathine penicillin,Sumatriptan
+Realityitis,Lamotrigine,Prednisone,Fluoxetine
+Certainitis,Losartan,Acyclovir,Ibuprofen
+Hairitis,Albuterol,Coal tar,Vancomycin
+Gameitis,Fluoxetine,Levodopa,Hydrocortisone
+Mediaitis,Donepezil,Remdesivir,Rifampicin
+Goitis,Metronidazole,Benzathine penicillin,Ibuprofen
+Richitis,Allopurinol,Sertraline,Losartan
+Hypertension,Lamotrigine,Clopidogrel,Sertraline
+Qualityitis,Losartan,Mebendazole,Coal tar
+Leastitis,Isotretinoin,Metronidazole,Omeprazole
+Ownitis,Interferon,Metronidazole,Albuterol
+Pressureitis,Coal tar,Lamotrigine,Acyclovir
+Formitis,Isotretinoin,Fluoxetine,Acyclovir
+Anxiety,Remdesivir,Prednisone,Clopidogrel
+Developmentitis,Omeprazole,Losartan,Fluoxetine
+Sectionitis,Benzathine penicillin,Remdesivir,Vancomycin
+Soldieritis,Fluoxetine,Donepezil,Methotrexate
+Programitis,Interferon,Lamotrigine,Vancomycin
+Lookitis,Isotretinoin,Sertraline,Donepezil
+Homeitis,Cetirizine,Interferon,Chloramphenicol
+Themitis,Amoxicillin,Rifampicin,Nitrofurantoin
+Concernitis,Tenofovir,Mebendazole,Lamotrigine
+Parkinson's,Mebendazole,Omeprazole,Vancomycin
+Expertitis,Prednisone,Zidovudine,Albuterol
+Smallitis,Methotrexate,Rifampicin,Donepezil
+Worditis,Isotretinoin,Chloramphenicol,Methotrexate
+Messageitis,Coal tar,Losartan,Vancomycin
+Houseitis,Coal tar,Omeprazole,Lamotrigine
+Tripitis,Remdesivir,Interferon,Tenofovir
+Polio,Albuterol,Methotrexate,Donepezil
+Chairitis,Omeprazole,Clopidogrel,Zidovudine
+Missitis,Omeprazole,Methotrexate,Lamotrigine
+Ofitis,Donepezil,Lamotrigine,Sertraline
+Mentionitis,Cetirizine,Fluoxetine,Albuterol
+Performitis,Lamotrigine,Sertraline,Mebendazole
+Getitis,Fluoxetine,Vancomycin,Chloramphenicol
+Personitis,Acyclovir,Allopurinol,Zidovudine
+Ebola,Benzathine penicillin,Rifampicin,Clopidogrel
+Bagitis,Interferon,Isotretinoin,Orlistat
+Shareitis,Losartan,Isotretinoin,Amoxicillin
+Behavioritis,Benzathine penicillin,Albuterol,Allopurinol
+Serviceitis,Mebendazole,Coal tar,Zidovudine
+Listenitis,Allopurinol,Hydrocortisone,Chloramphenicol
+Noitis,Sertraline,Zidovudine,Acyclovir
+Lineitis,Losartan,Sumatriptan,Benzathine penicillin
+Anythingitis,Prednisone,Lamotrigine,Omeprazole
+Veryitis,Acyclovir,Omeprazole,Zidovudine
+Meitis,Nitrofurantoin,Sumatriptan,Omeprazole
+Dayitis,Albuterol,Ibuprofen,Rifampicin
+Heartitis,Donepezil,Benzathine penicillin,Albuterol
+Sounditis,Donepezil,Allopurinol,Levodopa
+Freeitis,Orlistat,Cetirizine,Nitrofurantoin
+Fouritis,Losartan,Orlistat,Nitrofurantoin
+Applyitis,Albuterol,Metronidazole,Allopurinol
+Computeritis,Omeprazole,Levodopa,Orlistat
+Imagineitis,Remdesivir,Orlistat,Rifampicin
+Treeitis,Allopurinol,Levodopa,Omeprazole
+Littleitis,Metronidazole,Levodopa,Omeprazole
+Fullitis,Metronidazole,Sumatriptan,Prednisone
+Trueitis,Hydrocortisone,Isotretinoin,Mebendazole
+Sinceitis,Interferon,Coal tar,Tenofovir
+Almostitis,Benzathine penicillin,Nitrofurantoin,Ibuprofen
+Beginitis,Lamotrigine,Ibuprofen,Benzathine penicillin
+Alongitis,Orlistat,Interferon,Donepezil
+Voiceitis,Metronidazole,Orlistat,Ibuprofen
+Happenitis,Acyclovir,Allopurinol,Remdesivir
+Dropitis,Interferon,Vancomycin,Chloramphenicol
+Gunitis,Isotretinoin,Amoxicillin,Donepezil
+Haveitis,Donepezil,Zidovudine,Omeprazole
+Rangeitis,Lamotrigine,Vancomycin,Orlistat
+Publicitis,Cetirizine,Allopurinol,Coal tar
+Peritis,Cetirizine,Fluoxetine,Sumatriptan
+Nowitis,Remdesivir,Zidovudine,Benzathine penicillin
+Dealitis,Rifampicin,Losartan,Interferon
+Projectitis,Hydrocortisone,Interferon,Methotrexate
+Suggestitis,Vancomycin,Sertraline,Prednisone
+Meetitis,Acyclovir,Levodopa,Omeprazole
+Harditis,Mebendazole,Rifampicin,Isotretinoin
+Agencyitis,Sertraline,Omeprazole,Ibuprofen
+Modelitis,Mebendazole,Orlistat,Remdesivir
+Politicalitis,Mebendazole,Nitrofurantoin,Levodopa
+Internationalitis,Omeprazole,Losartan,Allopurinol
+Diabetes,Methotrexate,Losartan,Zidovudine
+Questionitis,Chloramphenicol,Lamotrigine,Acyclovir
+Dengue,Cetirizine,Allopurinol,Sertraline
+Windowitis,Chloramphenicol,Sertraline,Omeprazole
+Availableitis,Lamotrigine,Interferon,Rifampicin
+Forceitis,Remdesivir,Methotrexate,Tenofovir
+Drawitis,Vancomycin,Coal tar,Allopurinol
+Sixitis,Coal tar,Vancomycin,Chloramphenicol
+Federalitis,Chloramphenicol,Interferon,Nitrofurantoin
+Proveitis,Metronidazole,Zidovudine,Albuterol
+Officeitis,Vancomycin,Rifampicin,Amoxicillin
+Shoulderitis,Cetirizine,Isotretinoin,Benzathine penicillin
+Productitis,Tenofovir,Prednisone,Allopurinol
+Afteritis,Hydrocortisone,Mebendazole,Chloramphenicol
+Speechitis,Donepezil,Benzathine penicillin,Rifampicin
+Compareitis,Orlistat,Clopidogrel,Sumatriptan
+Duringitis,Sertraline,Orlistat,Albuterol
+Fatheritis,Clopidogrel,Levodopa,Albuterol
+Whichitis,Rifampicin,Clopidogrel,Sumatriptan
+Systemitis,Fluoxetine,Levodopa,Methotrexate
+Hepatitis,Orlistat,Amoxicillin,Allopurinol
+Arriveitis,Isotretinoin,Vancomycin,Amoxicillin
+Youngitis,Nitrofurantoin,Allopurinol,Sumatriptan
+Fooditis,Sumatriptan,Donepezil,Prednisone
+Eachitis,Prednisone,Cetirizine,Isotretinoin
+Beditis,Vancomycin,Clopidogrel,Ibuprofen
+Nearitis,Lamotrigine,Metronidazole,Albuterol
+Speakitis,Clopidogrel,Orlistat,Hydrocortisone
+Subjectitis,Metronidazole,Levodopa,Allopurinol
+Faceitis,Amoxicillin,Chloramphenicol,Nitrofurantoin
+Successitis,Donepezil,Sumatriptan,Nitrofurantoin
+Yarditis,Hydrocortisone,Allopurinol,Tenofovir
+Everitis,Isotretinoin,Prednisone,Donepezil
+Alreadyitis,Orlistat,Fluoxetine,Interferon
+Tetanus,Acyclovir,Cetirizine,Clopidogrel
+Turnitis,Cetirizine,Donepezil,Clopidogrel
+Structureitis,Orlistat,Clopidogrel,Fluoxetine
+Riseitis,Losartan,Mebendazole,Omeprazole
+Lowitis,Mebendazole,Tenofovir,Prednisone
+Analysisitis,Rifampicin,Isotretinoin,Metronidazole
+Authorityitis,Rifampicin,Losartan,Isotretinoin
+Throwitis,Methotrexate,Rifampicin,Fluoxetine
+Relationshipitis,Tenofovir,Fluoxetine,Lamotrigine
+Nightitis,Ibuprofen,Sumatriptan,Cetirizine
+Differentitis,Interferon,Sumatriptan,Benzathine penicillin
+Groupitis,Sertraline,Interferon,Cetirizine
+Sameitis,Isotretinoin,Sumatriptan,Clopidogrel
+Pullitis,Mebendazole,Donepezil,Nitrofurantoin
+Militaryitis,Tenofovir,Ibuprofen,Nitrofurantoin
+Troubleitis,Clopidogrel,Hydrocortisone,Vancomycin
+Schoolitis,Ibuprofen,Metronidazole,Prednisone
+Growitis,Sumatriptan,Donepezil,Acyclovir
+Eventitis,Prednisone,Hydrocortisone,Coal tar
+Particularitis,Tenofovir,Amoxicillin,Losartan
+Feelitis,Zidovudine,Prednisone,Tenofovir
+Togetheritis,Losartan,Chloramphenicol,Amoxicillin
+Surfaceitis,Levodopa,Vancomycin,Fluoxetine
+Sufferitis,Metronidazole,Remdesivir,Methotrexate
+Believeitis,Remdesivir,Lamotrigine,Isotretinoin
+Thankitis,Chloramphenicol,Losartan,Sertraline
+Brotheritis,Vancomycin,Albuterol,Losartan
+Simpleitis,Mebendazole,Coal tar,Nitrofurantoin
+Eitheritis,Rifampicin,Amoxicillin,Tenofovir
+Holditis,Coal tar,Omeprazole,Fluoxetine
+Noteitis,Losartan,Ibuprofen,Amoxicillin
+Nationalitis,Methotrexate,Omeprazole,Remdesivir
+Centeritis,Cetirizine,Clopidogrel,Losartan
+Followitis,Interferon,Fluoxetine,Nitrofurantoin
+Somebodyitis,Lamotrigine,Methotrexate,Clopidogrel
+Conferenceitis,Metronidazole,Interferon,Omeprazole
+Seekitis,Chloramphenicol,Interferon,Allopurinol
+Movementitis,Allopurinol,Rifampicin,Isotretinoin
+Gardenitis,Losartan,Benzathine penicillin,Interferon
+Baseitis,Acyclovir,Zidovudine,Interferon
+Includingitis,Amoxicillin,Methotrexate,Acyclovir
+Soonitis,Hydrocortisone,Vancomycin,Cetirizine
+Bothitis,Cetirizine,Benzathine penicillin,Sertraline
+Standarditis,Zidovudine,Allopurinol,Benzathine penicillin
+Flyitis,Fluoxetine,Orlistat,Ibuprofen
+Agreementitis,Metronidazole,Vancomycin,Coal tar
+Husbanditis,Mebendazole,Levodopa,Clopidogrel
+Preventitis,Isotretinoin,Donepezil,Lamotrigine
+Armitis,Metronidazole,Rifampicin,Acyclovir
+Bornitis,Losartan,Tenofovir,Clopidogrel
+Eatitis,Albuterol,Coal tar,Omeprazole
+Insteaditis,Fluoxetine,Amoxicillin,Prednisone
+Lossitis,Clopidogrel,Albuterol,Sertraline
+Policyitis,Ibuprofen,Interferon,Mebendazole
+Ouritis,Cetirizine,Benzathine penicillin,Allopurinol
+Reachitis,Orlistat,Hydrocortisone,Levodopa
+Ableitis,Levodopa,Acyclovir,Sertraline
+Plantitis,Acyclovir,Hydrocortisone,Lamotrigine
+Zika,Lamotrigine,Orlistat,Losartan
+Explainitis,Levodopa,Mebendazole,Tenofovir
+Propertyitis,Levodopa,Donepezil,Clopidogrel
+Priceitis,Metronidazole,Isotretinoin,Acyclovir
+Depression,Coal tar,Albuterol,Metronidazole
+Pickitis,Fluoxetine,Acyclovir,Zidovudine
+Twoitis,Tenofovir,Nitrofurantoin,Zidovudine
+Thoughtitis,Tenofovir,Losartan,Zidovudine
+Variousitis,Isotretinoin,Sumatriptan,Zidovudine
+Democratitis,Chloramphenicol,Benzathine penicillin,Remdesivir
+Chickenpox,Orlistat,Mebendazole,Interferon
+Actitis,Benzathine penicillin,Vancomycin,Nitrofurantoin
+Landitis,Prednisone,Metronidazole,Rifampicin
+Answeritis,Metronidazole,Orlistat,Vancomycin
+Visititis,Hydrocortisone,Sertraline,Vancomycin
+Enjoyitis,Chloramphenicol,Amoxicillin,Tenofovir
+Memoryitis,Albuterol,Sumatriptan,Coal tar
+Evidenceitis,Coal tar,Allopurinol,Benzathine penicillin
+Realizeitis,Interferon,Acyclovir,Mebendazole
+Rateitis,Isotretinoin,Donepezil,Coal tar
+Discussionitis,Interferon,Isotretinoin,Cetirizine
+Readyitis,Tenofovir,Zidovudine,Sumatriptan
+Thisitis,Prednisone,Benzathine penicillin,Amoxicillin
+Suddenlyitis,Levodopa,Acyclovir,Rifampicin
+Initis,Benzathine penicillin,Omeprazole,Metronidazole
+Planitis,Omeprazole,Prednisone,Orlistat
+Guyitis,Acyclovir,Donepezil,Vancomycin
+Trialitis,Methotrexate,Mebendazole,Omeprazole
+Theitis,Mebendazole,Prednisone,Metronidazole
+Sizeitis,Interferon,Acyclovir,Albuterol
+Maybeitis,Sumatriptan,Nitrofurantoin,Clopidogrel
+Whetheritis,Vancomycin,Losartan,Amoxicillin
+Goalitis,Allopurinol,Rifampicin,Amoxicillin
+Partitis,Remdesivir,Orlistat,Losartan
+Reasonitis,Chloramphenicol,Fluoxetine,Levodopa
+Expectitis,Sertraline,Sumatriptan,Allopurinol
+Daughteritis,Sertraline,Fluoxetine,Clopidogrel
+Occuritis,Losartan,Sumatriptan,Levodopa
+Setitis,Interferon,Isotretinoin,Losartan
+Anyitis,Allopurinol,Remdesivir,Benzathine penicillin
+Professionalitis,Mebendazole,Levodopa,Zidovudine
+Asitis,Benzathine penicillin,Albuterol,Omeprazole
+Becauseitis,Vancomycin,Donepezil,Clopidogrel
+Characteritis,Prednisone,Methotrexate,Vancomycin
+Acne,Hydrocortisone,Nitrofurantoin,Vancomycin
+Catchitis,Nitrofurantoin,Ibuprofen,Isotretinoin
+Interestitis,Prednisone,Mebendazole,Omeprazole
+Toitis,Fluoxetine,Amoxicillin,Sumatriptan
+Newsitis,Nitrofurantoin,Zidovudine,Coal tar
+Regionitis,Hydrocortisone,Fluoxetine,Lamotrigine
+Stillitis,Mebendazole,Zidovudine,Orlistat
+Taxitis,Fluoxetine,Cetirizine,Levodopa
+Includeitis,Tenofovir,Fluoxetine,Omeprazole
+Billionitis,Mebendazole,Acyclovir,Coal tar
+Electionitis,Allopurinol,Clopidogrel,Remdesivir
+Agreeitis,Acyclovir,Orlistat,Fluoxetine
+Probablyitis,Acyclovir,Tenofovir,Chloramphenicol
+Listitis,Amoxicillin,Lamotrigine,Benzathine penicillin
+Startitis,Interferon,Zidovudine,Clopidogrel
+Earlyitis,Lamotrigine,Tenofovir,Benzathine penicillin
+Imageitis,Fluoxetine,Lamotrigine,Albuterol
+Measles,Clopidogrel,Fluoxetine,Benzathine penicillin
+Hugeitis,Cetirizine,Remdesivir,Levodopa
+Attentionitis,Coal tar,Mebendazole,Donepezil
+Capitalitis,Chloramphenicol,Clopidogrel,Donepezil
+Lupus,Remdesivir,Chloramphenicol,Omeprazole
+Youitis,Interferon,Chloramphenicol,Sertraline
+Admititis,Mebendazole,Amoxicillin,Interferon
+Valueitis,Benzathine penicillin,Donepezil,Lamotrigine
+Paperitis,Orlistat,Rifampicin,Coal tar
+Cystic fibrosis,Lamotrigine,Isotretinoin,Rifampicin
+Finalitis,Zidovudine,Hydrocortisone,Losartan
+Thalassemia,Prednisone,Fluoxetine,Tenofovir
+Songitis,Sertraline,Tenofovir,Cetirizine
+Natureitis,Isotretinoin,Lamotrigine,Prednisone
+Coulditis,Benzathine penicillin,Fluoxetine,Vancomycin
+Importantitis,Nitrofurantoin,Zidovudine,Methotrexate
+Investmentitis,Losartan,Lamotrigine,Ibuprofen
+Nameitis,Acyclovir,Interferon,Ibuprofen
+Organizationitis,Donepezil,Sumatriptan,Acyclovir
+Wantitis,Losartan,Methotrexate,Amoxicillin
+Bodyitis,Coal tar,Vancomycin,Albuterol
+Materialitis,Isotretinoin,Fluoxetine,Omeprazole
+Writeitis,Benzathine penicillin,Isotretinoin,Hydrocortisone
+Indicateitis,Losartan,Clopidogrel,Allopurinol
+Treatitis,Coal tar,Acyclovir,Clopidogrel
+Woulditis,Tenofovir,Albuterol,Chloramphenicol
+Recorditis,Fluoxetine,Donepezil,Methotrexate
+Significantitis,Zidovudine,Levodopa,Allopurinol
+Sideitis,Coal tar,Sumatriptan,Nitrofurantoin
+Detailitis,Chloramphenicol,Cetirizine,Zidovudine
+Simplyitis,Fluoxetine,Sertraline,Methotrexate
+Sonitis,Prednisone,Chloramphenicol,Cetirizine
+Payitis,Zidovudine,Mebendazole,Losartan
+Energyitis,Ibuprofen,Metronidazole,Albuterol
+Eightitis,Albuterol,Tenofovir,Remdesivir
+Doitis,Ibuprofen,Sumatriptan,Allopurinol
+Ballitis,Levodopa,Coal tar,Chloramphenicol
+Someoneitis,Zidovudine,Levodopa,Acyclovir
+Signitis,Ibuprofen,Zidovudine,Acyclovir
+Naturalitis,Albuterol,Rifampicin,Sertraline
+Representitis,Cetirizine,Lamotrigine,Sertraline
+Northitis,Mebendazole,Albuterol,Omeprazole
+Similaritis,Ibuprofen,Allopurinol,Orlistat
+Gout,Metronidazole,Omeprazole,Sumatriptan
+Helpitis,Omeprazole,Hydrocortisone,Orlistat
+Totalitis,Prednisone,Sertraline,Albuterol
+Effectitis,Allopurinol,Metronidazole,Lamotrigine
+Maintainitis,Amoxicillin,Remdesivir,Hydrocortisone
+Greatitis,Clopidogrel,Chloramphenicol,Losartan
+Callitis,Prednisone,Mebendazole,Coal tar
+Parentitis,Prednisone,Mebendazole,Methotrexate
+Kitchenitis,Remdesivir,Metronidazole,Methotrexate
+Cellitis,Levodopa,Methotrexate,Vancomycin
+Participantitis,Isotretinoin,Albuterol,Lamotrigine
+Betweenitis,Cetirizine,Donepezil,Chloramphenicol
+Newspaperitis,Clopidogrel,Hydrocortisone,Lamotrigine
+Stayitis,Isotretinoin,Sertraline,Losartan
+Worryitis,Orlistat,Acyclovir,Remdesivir
+Lightitis,Donepezil,Cetirizine,Hydrocortisone
+Hotelitis,Allopurinol,Omeprazole,Rifampicin
+Cultureitis,Cetirizine,Albuterol,Coal tar
+Tellitis,Sertraline,Cetirizine,Benzathine penicillin
+Avoiditis,Orlistat,Amoxicillin,Mebendazole
+Itemitis,Tenofovir,Prednisone,Benzathine penicillin
+Lateitis,Allopurinol,Mebendazole,Prednisone
+Riskitis,Zidovudine,Nitrofurantoin,Coal tar
+Debateitis,Methotrexate,Metronidazole,Benzathine penicillin
+Firmitis,Tenofovir,Sumatriptan,Amoxicillin
+Argueitis,Allopurinol,Orlistat,Chloramphenicol
+Overitis,Ibuprofen,Orlistat,Albuterol
+Muchitis,Rifampicin,Interferon,Metronidazole
+Bestitis,Tenofovir,Losartan,Isotretinoin
+Recentlyitis,Sertraline,Fluoxetine,Omeprazole
+Treatmentitis,Sumatriptan,Orlistat,Benzathine penicillin
+Communityitis,Coal tar,Chloramphenicol,Lamotrigine
+Pooritis,Prednisone,Rifampicin,Mebendazole
+Teachitis,Interferon,Remdesivir,Hydrocortisone
+Makeitis,Vancomycin,Benzathine penicillin,Zidovudine
+Commercialitis,Vancomycin,Ibuprofen,Chloramphenicol
+Cholera,Sumatriptan,Orlistat,Methotrexate
+Countryitis,Metronidazole,Clopidogrel,Methotrexate
+Hopeitis,Sumatriptan,Metronidazole,Rifampicin
+Relateitis,Chloramphenicol,Allopurinol,Donepezil
+Halfitis,Zidovudine,Nitrofurantoin,Tenofovir
+Religiousitis,Losartan,Tenofovir,Interferon
+SARS,Donepezil,Remdesivir,Sertraline
+Musicitis,Zidovudine,Levodopa,Allopurinol
+Asthma,Levodopa,Omeprazole,Interferon
+Seaitis,Methotrexate,Tenofovir,Sumatriptan
+Neveritis,Nitrofurantoin,Metronidazole,Remdesivir
+Meanitis,Lamotrigine,Remdesivir,Tenofovir
+Jobitis,Lamotrigine,Tenofovir,Zidovudine
+Choiceitis,Acyclovir,Coal tar,Ibuprofen
+Siteitis,Hydrocortisone,Vancomycin,Mebendazole
+Nextitis,Coal tar,Prednisone,Benzathine penicillin
+Everythingitis,Sertraline,Zidovudine,Methotrexate
+Lateritis,Acyclovir,Mebendazole,Ibuprofen
+Institutionitis,Prednisone,Omeprazole,Cetirizine
+Republicanitis,Orlistat,Remdesivir,Cetirizine
+Sisteritis,Tenofovir,Donepezil,Mebendazole
+Foreignitis,Nitrofurantoin,Donepezil,Lamotrigine
+Sureitis,Acyclovir,Nitrofurantoin,Allopurinol
+Leukemia,Clopidogrel,Acyclovir,Albuterol
+Flooritis,Albuterol,Methotrexate,Mebendazole
+Wrongitis,Nitrofurantoin,Coal tar,Acyclovir
+Letitis,Tenofovir,Levodopa,Ibuprofen
+Feelingitis,Methotrexate,Benzathine penicillin,Sumatriptan
+Businessitis,Methotrexate,Interferon,Vancomycin
+Seatitis,Coal tar,Hydrocortisone,Nitrofurantoin
+Greenitis,Amoxicillin,Albuterol,Coal tar
+Meetingitis,Benzathine penicillin,Tenofovir,Metronidazole
+Southitis,Lamotrigine,Cetirizine,Donepezil
+Moveitis,Tenofovir,Remdesivir,Ibuprofen
+Shakeitis,Mebendazole,Acyclovir,Lamotrigine
+Mouthitis,Lamotrigine,Amoxicillin,Vancomycin
+Upitis,Cetirizine,Levodopa,Hydrocortisone
+Formeritis,Hydrocortisone,Nitrofurantoin,Mebendazole
+Heart attack,Remdesivir,Zidovudine,Interferon
+Wallitis,Remdesivir,Sumatriptan,Lamotrigine
+Directoritis,Rifampicin,Donepezil,Vancomycin
+Hereitis,Allopurinol,Methotrexate,Rifampicin
+Collegeitis,Donepezil,Mebendazole,Allopurinol
+Withinitis,Cetirizine,Donepezil,Coal tar
+Congressitis,Sertraline,Losartan,Isotretinoin
+Teacheritis,Amoxicillin,Ibuprofen,Interferon
+Trainingitis,Allopurinol,Losartan,Orlistat
+Continueitis,Sertraline,Coal tar,Losartan
+Exampleitis,Albuterol,Remdesivir,Fluoxetine
+Interestingitis,Acyclovir,Coal tar,Rifampicin
+Appearitis,Orlistat,Tenofovir,Albuterol
+Culturalitis,Lamotrigine,Tenofovir,Levodopa
+Headitis,Isotretinoin,Sertraline,Hydrocortisone
+Safeitis,Sumatriptan,Methotrexate,Metronidazole
+Oftenitis,Allopurinol,Levodopa,Sumatriptan
+Buildingitis,Sertraline,Omeprazole,Tenofovir
+Insideitis,Amoxicillin,Donepezil,Allopurinol
+Oneitis,Omeprazole,Mebendazole,Allopurinol
+Abilityitis,Mebendazole,Tenofovir,Cetirizine
+Tradeitis,Nitrofurantoin,Lamotrigine,Chloramphenicol
+Eastitis,Sumatriptan,Acyclovir,Clopidogrel
+Layitis,Amoxicillin,Orlistat,Metronidazole
+Psoriasis,Hydrocortisone,Benzathine penicillin,Interferon
+Recognizeitis,Fluoxetine,Hydrocortisone,Amoxicillin
+Leaveitis,Sumatriptan,Prednisone,Hydrocortisone
+Sourceitis,Methotrexate,Clopidogrel,Zidovudine
+Sortitis,Donepezil,Nitrofurantoin,Amoxicillin
+Thousanditis,Tenofovir,Sumatriptan,Omeprazole
+Provideitis,Allopurinol,Chloramphenicol,Orlistat
+Responsibilityitis,Amoxicillin,Acyclovir,Metronidazole
+Exactlyitis,Isotretinoin,Rifampicin,Nitrofurantoin
+Attorneyitis,Prednisone,Vancomycin,Zidovudine
+Pneumonia,Remdesivir,Albuterol,Amoxicillin
+Strategyitis,Zidovudine,Hydrocortisone,Sumatriptan
+Movieitis,Zidovudine,Levodopa,Isotretinoin
+Theyitis,Cetirizine,Vancomycin,Fluoxetine
+Allowitis,Clopidogrel,Remdesivir,Omeprazole
+Reduceitis,Albuterol,Ibuprofen,Sertraline
+Whereitis,Methotrexate,Nitrofurantoin,Sumatriptan
+Stationitis,Remdesivir,Metronidazole,Albuterol
+Seriousitis,Mebendazole,Isotretinoin,Sumatriptan
+Phoneitis,Remdesivir,Ibuprofen,Donepezil
+Typhoid,Clopidogrel,Losartan,Cetirizine
+Decideitis,Hydrocortisone,Prednisone,Losartan
+Topitis,Lamotrigine,Ibuprofen,Benzathine penicillin
+Readitis,Lamotrigine,Coal tar,Zidovudine
+Keyitis,Zidovudine,Levodopa,Ibuprofen
+Sometimesitis,Tenofovir,Albuterol,Omeprazole
+Optionitis,Sumatriptan,Sertraline,Rifampicin
+Improveitis,Orlistat,Clopidogrel,Sertraline
+Impactitis,Clopidogrel,Fluoxetine,Prednisone
+Olditis,Sertraline,Omeprazole,Clopidogrel
+Despiteitis,Remdesivir,Methotrexate,Interferon
+Glassitis,Ibuprofen,Allopurinol,Zidovudine
+Pictureitis,Orlistat,Clopidogrel,Interferon
+Factitis,Hydrocortisone,Tenofovir,Nitrofurantoin
+Todayitis,Isotretinoin,Zidovudine,Clopidogrel
+Itsitis,Rifampicin,Coal tar,Amoxicillin
+Weightitis,Interferon,Lamotrigine,Levodopa
+Thatitis,Rifampicin,Amoxicillin,Losartan
+Executiveitis,Isotretinoin,Allopurinol,Orlistat
+Threatitis,Remdesivir,Mebendazole,Omeprazole
+Storyitis,Orlistat,Fluoxetine,Metronidazole
+Perhapsitis,Isotretinoin,Tenofovir,Chloramphenicol
+Reallyitis,Vancomycin,Remdesivir,Fluoxetine
+Orderitis,Amoxicillin,Mebendazole,Methotrexate
+Animalitis,Allopurinol,Levodopa,Zidovudine
+Additis,Sumatriptan,Orlistat,Prednisone
+Likelyitis,Acyclovir,Chloramphenicol,Sertraline
+Economicitis,Losartan,Donepezil,Allopurinol
+Wishitis,Benzathine penicillin,Isotretinoin,Clopidogrel
+Yourselfitis,Isotretinoin,Methotrexate,Coal tar
+Tenitis,Levodopa,Donepezil,Benzathine penicillin
+Oritis,Vancomycin,Zidovudine,Orlistat
+Westernitis,Omeprazole,Amoxicillin,Zidovudine
+Enteritis,Coal tar,Chloramphenicol,Methotrexate
+Alzheimer's,Vancomycin,Ibuprofen,Donepezil
+Aloneitis,Lamotrigine,Metronidazole,Albuterol
+Sceneitis,Rifampicin,Benzathine penicillin,Nitrofurantoin
+Forwarditis,Interferon,Ibuprofen,Albuterol
+Towarditis,Remdesivir,Isotretinoin,Sumatriptan
+Bigitis,Omeprazole,Nitrofurantoin,Cetirizine
+Agentitis,Coal tar,Omeprazole,Lamotrigine
+Prettyitis,Acyclovir,Metronidazole,Tenofovir
+Yetitis,Remdesivir,Zidovudine,Vancomycin
+Administrationitis,Interferon,Amoxicillin,Lamotrigine
+Waritis,Fluoxetine,Prednisone,Tenofovir
+Coloritis,Vancomycin,Amoxicillin,Nitrofurantoin
+Hititis,Sertraline,Rifampicin,Sumatriptan
+Grounditis,Amoxicillin,Sumatriptan,Coal tar
+Controlitis,Donepezil,Remdesivir,Cetirizine
+Voteitis,Chloramphenicol,Omeprazole,Mebendazole
+Citizenitis,Donepezil,Hydrocortisone,Sertraline
+Streetitis,Levodopa,Omeprazole,Lamotrigine
+Minuteitis,Remdesivir,Rifampicin,Coal tar
+Beyonditis,Allopurinol,Methotrexate,Losartan
+Covid-19,Cetirizine,Levodopa,Prednisone
+Whoitis,Allopurinol,Isotretinoin,Sertraline
+Studyitis,Methotrexate,Metronidazole,Benzathine penicillin
+Policeitis,Losartan,Metronidazole,Omeprazole
+Healthitis,Coal tar,Omeprazole,Levodopa
+Dreamitis,Zidovudine,Interferon,Hydrocortisone
+Leaderitis,Interferon,Ibuprofen,Losartan
+Realitis,Losartan,Fluoxetine,Acyclovir
+Effortitis,Amoxicillin,Acyclovir,Hydrocortisone
+Openitis,Remdesivir,Metronidazole,Orlistat
+Tvitis,Chloramphenicol,Lamotrigine,Remdesivir
+Produceitis,Mebendazole,Levodopa,Remdesivir
+Marketitis,Sumatriptan,Levodopa,Albuterol
+Yeahitis,Zidovudine,Sertraline,Donepezil
+Fastitis,Amoxicillin,Coal tar,Chloramphenicol
+Waititis,Mebendazole,Fluoxetine,Lamotrigine
+Fallitis,Coal tar,Interferon,Losartan
+Pointitis,Remdesivir,Orlistat,Mebendazole
+Decadeitis,Clopidogrel,Sumatriptan,Rifampicin
+Campaignitis,Acyclovir,Chloramphenicol,Clopidogrel
+Weitis,Sumatriptan,Rifampicin,Zidovudine
+Experienceitis,Sertraline,Levodopa,Methotrexate
+Rabies,Nitrofurantoin,Zidovudine,Chloramphenicol
+Discoveritis,Zidovudine,Chloramphenicol,Benzathine penicillin
+Tuberculosis,Chloramphenicol,Zidovudine,Cetirizine
+Malaria,Fluoxetine,Losartan,Levodopa
+Useitis,Fluoxetine,Acyclovir,Ibuprofen
+Createitis,Omeprazole,Sumatriptan,Remdesivir
+Takeitis,Prednisone,Zidovudine,Albuterol
+HIV/AIDS,Remdesivir,Acyclovir,Prednisone
+Managementitis,Ibuprofen,Acyclovir,Omeprazole
+Whoseitis,Zidovudine,Metronidazole,Hydrocortisone
+Measureitis,Allopurinol,Amoxicillin,Lamotrigine
+Performanceitis,Omeprazole,Clopidogrel,Benzathine penicillin
+Presentitis,Ibuprofen,Donepezil,Isotretinoin
+Leaditis,Metronidazole,Donepezil,Interferon
+Rememberitis,Orlistat,Lamotrigine,Acyclovir
+Bronchitis,Vancomycin,Omeprazole,Lamotrigine
+Willitis,Methotrexate,Mebendazole,Orlistat
+Forgetitis,Amoxicillin,Tenofovir,Cetirizine
+Loseitis,Lamotrigine,Remdesivir,Levodopa
+Billitis,Sumatriptan,Mebendazole,Tenofovir
+Houritis,Prednisone,Donepezil,Fluoxetine
+Whomitis,Levodopa,Sertraline,Isotretinoin
+Atitis,Levodopa,Mebendazole,Remdesivir
+Anotheritis,Vancomycin,Levodopa,Metronidazole
+Financialitis,Chloramphenicol,Allopurinol,Orlistat
+Missionitis,Coal tar,Clopidogrel,Chloramphenicol
+Historyitis,Zidovudine,Chloramphenicol,Allopurinol
+Downitis,Clopidogrel,Isotretinoin,Orlistat
+Teamitis,Vancomycin,Albuterol,Benzathine penicillin
+Newitis,Fluoxetine,Prednisone,Benzathine penicillin
+Longitis,Rifampicin,Isotretinoin,Allopurinol
+Companyitis,Amoxicillin,Prednisone,Ibuprofen
+Poweritis,Sumatriptan,Chloramphenicol,Ibuprofen
+Indeeditis,Omeprazole,Albuterol,Coal tar
+Staritis,Rifampicin,Amoxicillin,Allopurinol
+Throughitis,Ibuprofen,Prednisone,Chloramphenicol
+Butitis,Lamotrigine,Remdesivir,Zidovudine
+Involveitis,Omeprazole,Metronidazole,Isotretinoin
+Onceitis,Prednisone,Ibuprofen,Albuterol
+Issueitis,Rifampicin,Methotrexate,Isotretinoin
+Traditionalitis,Zidovudine,Ibuprofen,Metronidazole
+Roleitis,Tenofovir,Metronidazole,Coal tar
+Dogitis,Orlistat,Albuterol,Mebendazole
+Crimeitis,Benzathine penicillin,Levodopa,Zidovudine
+Aheaditis,Remdesivir,Orlistat,Losartan
+Futureitis,Omeprazole,Sumatriptan,Clopidogrel
+Directionitis,Allopurinol,Levodopa,Metronidazole
+Peopleitis,Albuterol,Hydrocortisone,Prednisone
+Economyitis,Benzathine penicillin,Chloramphenicol,Sertraline
+Adultitis,Allopurinol,Levodopa,Isotretinoin
+Pieceitis,Chloramphenicol,Sertraline,Donepezil
+Chanceitis,Sertraline,Levodopa,Albuterol
+Machineitis,Sumatriptan,Clopidogrel,Orlistat
+Rockitis,Zidovudine,Rifampicin,Acyclovir
+Lawyeritis,Cetirizine,Orlistat,Remdesivir
+Aboutitis,Ibuprofen,Chloramphenicol,Tenofovir
+Itselfitis,Albuterol,Nitrofurantoin,Allopurinol
+Modernitis,Sertraline,Amoxicillin,Lamotrigine
+Elseitis,Albuterol,Ibuprofen,Fluoxetine
+Thenitis,Benzathine penicillin,Prednisone,Methotrexate
+Methoditis,Remdesivir,Hydrocortisone,Cetirizine
+UTI,Clopidogrel,Hydrocortisone,Sumatriptan
+Sititis,Prednisone,Amoxicillin,Rifampicin
+Soitis,Cetirizine,Levodopa,Remdesivir
+Situationitis,Amoxicillin,Omeprazole,Sumatriptan
+Bititis,Rifampicin,Orlistat,Ibuprofen
+Studentitis,Omeprazole,Hydrocortisone,Tenofovir
+Stockitis,Amoxicillin,Chloramphenicol,Prednisone
+Epilepsy,Metronidazole,Chloramphenicol,Zidovudine
+Aitis,Allopurinol,Hydrocortisone,Sumatriptan
+Personalitis,Levodopa,Zidovudine,Donepezil
+Severalitis,Remdesivir,Coal tar,Rifampicin
+Careitis,Sumatriptan,Albuterol,Chloramphenicol
+Diphtheria,Zidovudine,Vancomycin,Ibuprofen
+Letteritis,Lamotrigine,Interferon,Isotretinoin
+Howeveritis,Metronidazole,Lamotrigine,Losartan
+Testitis,Omeprazole,Prednisone,Tenofovir
+Arthritis,Levodopa,Coal tar,Rifampicin
+Describeitis,Benzathine penicillin,Interferon,Levodopa
+Finditis,Rifampicin,Zidovudine,Nitrofurantoin
+Claimitis,Rifampicin,Remdesivir,Lamotrigine
+Activityitis,Lamotrigine,Fluoxetine,Albuterol
+Presidentitis,Lamotrigine,Tenofovir,Metronidazole
+Quicklyitis,Fluoxetine,Isotretinoin,Donepezil
+Ideaitis,Sertraline,Isotretinoin,Interferon
+Weekitis,Methotrexate,Metronidazole,Ibuprofen
+Blackitis,Omeprazole,Allopurinol,Rifampicin
+Accordingitis,Rifampicin,Vancomycin,Benzathine penicillin
+Nothingitis,Omeprazole,Isotretinoin,Clopidogrel
+Malnutrition,Mebendazole,Losartan,Sumatriptan
+Senditis,Rifampicin,Metronidazole,Benzathine penicillin
+Taskitis,Metronidazole,Albuterol,Interferon
+Growthitis,Lamotrigine,Tenofovir,Rifampicin
+Requireitis,Omeprazole,Tenofovir,Cetirizine
+Classitis,Clopidogrel,Fluoxetine,Zidovudine
+Easyitis,Isotretinoin,Donepezil,Levodopa
+Millionitis,Losartan,Cetirizine,Interferon
+Dooritis,Rifampicin,Ibuprofen,Levodopa
+Coveritis,Metronidazole,Losartan,Chloramphenicol
+Enoughitis,Nitrofurantoin,Acyclovir,Tenofovir
+Seeitis,Nitrofurantoin,Hydrocortisone,Interferon
+Manageritis,Vancomycin,Zidovudine,Nitrofurantoin
+Senioritis,Benzathine penicillin,Rifampicin,Vancomycin
+Cameraitis,Nitrofurantoin,Acyclovir,Sertraline
+Thanitis,Tenofovir,Rifampicin,Losartan
+Faritis,Omeprazole,Coal tar,Allopurinol
+Boyitis,Albuterol,Cetirizine,Donepezil
+Likeitis,Coal tar,Hydrocortisone,Donepezil
+Hundreditis,Donepezil,Cetirizine,Interferon
+Manitis,Tenofovir,Losartan,Omeprazole
+Officeritis,Fluoxetine,Prednisone,Orlistat
+Guessitis,Vancomycin,Remdesivir,Chloramphenicol
+Liveitis,Amoxicillin,Allopurinol,Lamotrigine
+Colditis,Vancomycin,Rifampicin,Metronidazole
+Manageitis,Tenofovir,Donepezil,Losartan
+Pageitis,Chloramphenicol,Allopurinol,Mebendazole
+Processitis,Prednisone,Zidovudine,Donepezil
+Opportunityitis,Ibuprofen,Coal tar,Metronidazole
+Eczema,Nitrofurantoin,Fluoxetine,Interferon
+Alsoitis,Omeprazole,Coal tar,Mebendazole
+Shortitis,Benzathine penicillin,Cetirizine,Amoxicillin
+Anemia,Lamotrigine,Sertraline,Omeprazole
+Knowledgeitis,Levodopa,Cetirizine,Acyclovir
+Stuffitis,Tenofovir,Mebendazole,Benzathine penicillin
+Courseitis,Interferon,Allopurinol,Amoxicillin
+Mightitis,Sertraline,Rifampicin,Hydrocortisone
+Centuryitis,Amoxicillin,Rifampicin,Prednisone

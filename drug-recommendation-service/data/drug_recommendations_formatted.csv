@@ -1,0 +1,42 @@
+Disease,Drug1,Drug2,Drug3,Drug4,Drug5
+(vertigo) Paroymsal  Positional Vertigo,Meclizine,Diazepam,Betahistine,Dimenhydrinate,Promethazine
+AIDS,Zidovudine,Lamivudine,Efavirenz,Tenofovir,Abacavir
+Acne,Benzoyl Peroxide,Clindamycin,Tretinoin,Doxycycline,Isotretinoin
+Alcoholic hepatitis,Prednisolone,Pentoxifylline,Vitamin K,Thiamine,Folic Acid
+Allergy,Cetirizine,Loratadine,Diphenhydramine,Fexofenadine,Montelukast
+Arthritis,Methotrexate,Sulfasalazine,Hydroxychloroquine,Leflunomide,Ibuprofen
+Bronchial Asthma,Salbutamol,Budesonide,Montelukast,Fluticasone,Ipratropium
+Cervical spondylosis,Ibuprofen,Paracetamol,Naproxen,Cyclobenzaprine,Gabapentin
+Chicken pox,Acyclovir,Paracetamol,Calamine Lotion,Diphenhydramine,Ibuprofen
+Chronic cholestasis,Ursodeoxycholic Acid,Cholestyramine,Rifampicin,Naltrexone,Phenobarbital
+Common Cold,Paracetamol,Phenylephrine,Chlorpheniramine,Cetirizine,Ibuprofen
+Dengue,Paracetamol,Acetaminophen,ORS,Papaya Leaf Extract,Vitamin C
+Diabetes,Metformin,Glipizide,Insulin,Pioglitazone,Sitagliptin
+Dimorphic hemmorhoids(piles),Lidocaine,Hydrocortisone,Witch Hazel,Diosmin,Hesperidin
+Drug Reaction,Diphenhydramine,Prednisone,Epinephrine,Cetirizine,Hydrocortisone
+Fungal infection,Fluconazole,Clotrimazole,Ketoconazole,Terbinafine,Itraconazole
+GERD,Omeprazole,Pantoprazole,Ranitidine,Esomeprazole,Famotidine
+Gastroenteritis,ORS,Loperamide,Metronidazole,Ciprofloxacin,Ondansetron
+Heart attack,Aspirin,Clopidogrel,Atorvastatin,Metoprolol,Nitroglycerin
+Hepatitis B,Tenofovir,Entecavir,Lamivudine,Adefovir,Telbivudine
+Hepatitis C,Sofosbuvir,Ledipasvir,Ribavirin,Daclatasvir,Velpatasvir
+Hepatitis D,Interferon alfa,Tenofovir,Entecavir,,
+Hepatitis E,Supportive Care,Ribavirin,ORS,Paracetamol,
+Hypertension,Amlodipine,Losartan,Lisinopril,Hydrochlorothiazide,Metoprolol
+Hyperthyroidism,Methimazole,Propylthiouracil,Propranolol,Carbimazole,
+Hypoglycemia,Glucose Tablets,Glucagon,Dextrose,Juice (quick sugar),Honey
+Hypothyroidism,Levothyroxine,,,,
+Impetigo,Mupirocin,Fusidic Acid,Cephalexin,Dicloxacillin,Amoxicillin-clavulanate
+Jaundice,Ursodeoxycholic Acid,Vitamin K,Phenobarbital,Lactulose,Rifampicin
+Malaria,Artemether,Lumefantrine,Chloroquine,Quinine,Mefloquine
+Migraine,Sumatriptan,Naproxen,Ibuprofen,Propranolol,Topiramate
+Osteoarthristis,Paracetamol,Ibuprofen,Naproxen,Diclofenac,Glucosamine
+Paralysis (brain hemorrhage),Aspirin,Atorvastatin,Clopidogrel,Enoxaparin,Warfarin
+Peptic ulcer diseae,Omeprazole,Ranitidine,Clarithromycin,Amoxicillin,Metronidazole
+Pneumonia,Azithromycin,Amoxicillin,Ceftriaxone,Levofloxacin,Doxycycline
+Psoriasis,Methotrexate,Calcipotriol,Coal Tar,Clobetasol,Acitretin
+Tuberculosis,Isoniazid,Rifampicin,Pyrazinamide,Ethambutol,Streptomycin
+Typhoid,Ceftriaxone,Ciprofloxacin,Azithromycin,Amoxicillin,Chloramphenicol
+Urinary tract infection,Nitrofurantoin,Trimethoprim-Sulfamethoxazole,Ciprofloxacin,Amoxicillin,Cephalexin
+Varicose veins,Diosmin,Micronized Purified Flavonoid Fraction,Horse Chestnut,Aescin,
+hepatitis A,Supportive Care,Vitamin K,ORS,Paracetamol,Lactulose
