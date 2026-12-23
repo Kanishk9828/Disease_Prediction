@@ -102,6 +102,7 @@ function App({ token, setToken }) {
       </nav>
       <Routes>
         <Route path="/" element={<Login setToken={setToken} />} />
+        <Route path="/login" element={<Login setToken={setToken} />} />
         <Route path="/signup" element={<Signup setToken={setToken} />} />
         <Route path="/predict" element={<Predict token={token} />} />
         <Route path="/history" element={<History token={token} />} />
