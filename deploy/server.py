@@ -1,19 +1,18 @@
 """The whole project as one small service: accounts, prediction, history, interactions, chatbot and the website.
 
-Local development still uses the separate services. Here Kafka and MongoDB are replaced by one SQLite file.
-shortcut: SQLite lives in the container, so a free host forgets accounts on restart; use a real database to keep them.
+Local development still uses the separate services. Here Postgres replaces MongoDB and nothing needs Kafka.
 """
 import csv
+import hashlib
 import importlib.util
 import json
 import os
-import sqlite3
-from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import bcrypt
 import numpy as np
+import psycopg
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
@@ -22,8 +21,9 @@ from jose import JWTError, jwt
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parent.parent
-SECRET = os.environ["SECRET_KEY"]
-DB = os.getenv("DB_FILE", "/tmp/health.db")
+DB = os.environ["DATABASE_URL"]
+# without its own key, login tokens are signed with one derived from the (secret) database address
+SECRET = os.getenv("SECRET_KEY") or hashlib.sha256(f"disease-prediction:{DB}".encode()).hexdigest()
 
 
 def load(name, path):
@@ -64,10 +64,17 @@ def predict_disease(symptoms):
 
 
 def db():
-    con = sqlite3.connect(DB)
-    con.execute("create table if not exists users(name text primary key, password blob)")
-    con.execute("create table if not exists history(name text, result text)")
-    return closing(con)
+    return psycopg.connect(DB, prepare_threshold=None)  # commits when the with-block ends
+
+
+def create_tables():
+    with db() as con:
+        con.execute("select pg_advisory_xact_lock(8001)")  # several copies may start at once
+        con.execute("create table if not exists health_users(name text primary key, password bytea not null)")
+        con.execute("create table if not exists health_history(id bigserial primary key, name text not null, result text not null)")
+
+
+create_tables()
 
 
 class Account(BaseModel):
@@ -95,42 +102,41 @@ def token(name):
     return {"access_token": jwt.encode({"sub": name, "exp": exp}, SECRET, "HS256"), "token_type": "bearer"}
 
 
-def user(raw: str = Depends(OAuth2PasswordBearer(tokenUrl="login"))):
+def user(raw: str = Depends(OAuth2PasswordBearer(tokenUrl="/api/login"))):
     try:
         return jwt.decode(raw, SECRET, algorithms=["HS256"])["sub"]
     except (JWTError, KeyError):
         raise HTTPException(401, "Invalid token")
 
 
-@app.post("/signup")
+@app.post("/api/signup")
 def signup(a: Account):
     secret = a.password.encode()
     if len(secret) > 72:
         raise HTTPException(422, "Password is too long")
     with db() as con:
         try:
-            con.execute("insert into users values(?,?)", (a.username, bcrypt.hashpw(secret, bcrypt.gensalt())))
-            con.commit()
-        except sqlite3.IntegrityError:
+            con.execute("insert into health_users values(%s,%s)", (a.username, bcrypt.hashpw(secret, bcrypt.gensalt())))
+        except psycopg.errors.UniqueViolation:
             raise HTTPException(400, "User already exists")
     return token(a.username)
 
 
-@app.post("/login")
+@app.post("/api/login")
 def login(form: OAuth2PasswordRequestForm = Depends()):
     with db() as con:
-        row = con.execute("select password from users where name=?", (form.username,)).fetchone()
+        row = con.execute("select password from health_users where name=%s", (form.username,)).fetchone()
     if not row or len(form.password.encode()) > 72 or not bcrypt.checkpw(form.password.encode(), row[0]):
         raise HTTPException(401, "Invalid credentials")
     return token(form.username)
 
 
-@app.get("/symptoms")
+@app.get("/api/symptoms")
 def symptoms():
     return {"symptoms": LABELS["symptoms"]}
 
 
-@app.post("/predict")
+@app.post("/api/predict")
 def predict(body: Symptoms, name: str = Depends(user)):
     if unknown := [s for s in body.symptoms if s not in INDEX]:
         raise HTTPException(422, f"Unknown symptoms: {', '.join(unknown)}")
@@ -142,24 +148,23 @@ def predict(body: Symptoms, name: str = Depends(user)):
     bullets = lambda items: "\n- " + "\n- ".join(items)
     result = f"🧠 Disease: {disease}\n📖 Description: {description}\n\n🩺 Precautions:{bullets(precautions)}\n\n💊 Recommended Drugs:{bullets(drugs)}\n"
     with db() as con:
-        con.execute("insert into history values(?,?)", (name, result))
-        con.commit()
+        con.execute("insert into health_history(name, result) values(%s,%s)", (name, result))
     return {"disease": disease, "description": description, "precautions": precautions, "drugs": drugs, "result": result}
 
 
-@app.get("/my-history")
+@app.get("/api/my-history")
 def my_history(name: str = Depends(user)):
     with db() as con:
-        return {"username": name, "history": [r[0] for r in con.execute("select result from history where name=?", (name,))]}
+        return {"username": name, "history": [r[0] for r in con.execute("select result from health_history where name=%s order by id", (name,))]}
 
 
-@app.post("/check-interactions")
+@app.post("/api/check-interactions")
 def check(body: Drugs):
     found = interactions.check_interactions(body.drugs)
     return {"interactions_found": len(found), "details": found or "No known harmful interactions"}
 
 
-@app.post("/chat")
+@app.post("/api/chat")
 def chat(body: Chat):
     query = body.query.strip()
     category = detector.detect_category_llm(query)

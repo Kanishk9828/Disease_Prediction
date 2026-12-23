@@ -50,8 +50,8 @@
   
 import axios from "axios";
 
-// one address when a single server hosts everything, separate ports in development
-export const at = (port, path) => (process.env.REACT_APP_SAME_ORIGIN ? path : `http://localhost:${port}${path}`);
+// one address (under /api) when a single server hosts everything, separate ports in development
+export const at = (port, path) => (process.env.REACT_APP_SAME_ORIGIN ? `/api${path}` : `http://localhost:${port}${path}`);
 
 export const signupUser = async ({ username, password }) => {
   const response = await axios.post(at(8002, "/signup"), {
