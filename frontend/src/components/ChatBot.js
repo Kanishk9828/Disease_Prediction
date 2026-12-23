@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import { at } from "../api/api";
 import "./Chatbot.css";
 
 export default function Chatbot() {
@@ -13,7 +14,7 @@ export default function Chatbot() {
     setMessages((prev) => [...prev, userMessage]);
 
     try {
-      const res = await axios.post("http://localhost:8010/chat", {
+      const res = await axios.post(at(8010, "/chat"), {
         query: input,
       });
 

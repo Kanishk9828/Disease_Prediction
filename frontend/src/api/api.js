@@ -50,8 +50,11 @@
   
 import axios from "axios";
 
+// one address when a single server hosts everything, separate ports in development
+export const at = (port, path) => (process.env.REACT_APP_SAME_ORIGIN ? path : `http://localhost:${port}${path}`);
+
 export const signupUser = async ({ username, password }) => {
-  const response = await axios.post("http://localhost:8002/signup", {
+  const response = await axios.post(at(8002, "/signup"), {
     username,
     password,
   }, {
@@ -64,7 +67,7 @@ export const signupUser = async ({ username, password }) => {
 
 
 export const loginUser = async (form) => {
-  const res = await axios.post("http://localhost:8002/login", form, {
+  const res = await axios.post(at(8002, "/login"), form, {
     headers: {
       "Content-Type": "application/x-www-form-urlencoded"
     }
@@ -74,7 +77,7 @@ export const loginUser = async (form) => {
 
 
 export const getSymptoms = async () => {
-  const res = await axios.get("http://localhost:8000/symptoms");
+  const res = await axios.get(at(8000, "/symptoms"));
   return res.data.symptoms;
 };
 // export const getHistory = async (token) => {
@@ -87,7 +90,7 @@ export const getSymptoms = async () => {
 
 
 export const getHistory = async (token) => {
-  const res = await axios.get("http://localhost:8000/my-history", {
+  const res = await axios.get(at(8000, "/my-history"), {
     headers: {
       Authorization: `Bearer ${token}`,
     },
@@ -98,7 +101,7 @@ export const getHistory = async (token) => {
 // ✅ Corrected export
 export const predictDisease = async (token, symptoms) => {
   const res = await axios.post(
-    "http://localhost:8000/predict",
+    at(8000, "/predict"),
     { symptoms },
     {
       headers: {
@@ -110,7 +113,7 @@ export const predictDisease = async (token, symptoms) => {
 };
 
 export const checkDrugInteractions = async (drugList) => {
-  const res = await axios.post("http://localhost:8003/check-interactions", {
+  const res = await axios.post(at(8003, "/check-interactions"), {
     drugs: drugList,
   });
   return res.data;

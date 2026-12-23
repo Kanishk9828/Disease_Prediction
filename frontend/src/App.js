@@ -109,6 +109,7 @@ function App({ token, setToken }) {
         <Route path="/chatbot" element={<Chatbot />} />
 
       </Routes>   
+      <p className="text-center text-muted small mt-4">A student project, not medical advice. Please don't enter real health information.</p>
 
     </>
   );

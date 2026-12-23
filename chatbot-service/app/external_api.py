@@ -1,10 +1,14 @@
+from urllib.parse import quote
+
 import requests
+
+HEADERS = {"User-Agent": "disease-prediction-demo/1.0"}  # Wikipedia refuses the default one
 
 def get_disease_info(query: str) -> str:
     try:
-        title = query.replace("what is", "").strip().title()
-        url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{title}"
-        res = requests.get(url)
+        title = query.replace("what is", "").strip(" ?.!").capitalize()
+        url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{quote(title, safe='')}"
+        res = requests.get(url, headers=HEADERS, timeout=8)
         data = res.json()
 
         if "extract" in data:
@@ -16,8 +20,8 @@ def get_disease_info(query: str) -> str:
 
 def get_drug_info(query: str) -> str:
     try:
-        url = f"https://rxnav.nlm.nih.gov/REST/drugs.json?name={query}"
-        res = requests.get(url)
+        url = f"https://rxnav.nlm.nih.gov/REST/drugs.json?name={quote(query)}"
+        res = requests.get(url, headers=HEADERS, timeout=8)
         data = res.json()
 
         if "drugGroup" in data and data["drugGroup"].get("conceptGroup"):
