@@ -7,8 +7,12 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from itertools import combinations
 from pathlib import Path
+from typing import Annotated
 
 import bcrypt
 import numpy as np
@@ -18,6 +22,7 @@ from fastapi.responses import FileResponse
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from fastapi.staticfiles import StaticFiles
 from jose import JWTError, jwt
+from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -36,7 +41,7 @@ def load(name, path):
 detector = load("detector", "chatbot-service/app/llm_detector.py")
 lookup = load("lookup", "chatbot-service/app/external_api.py")
 utils = load("utils", "chatbot-service/app/utils.py")
-interactions = load("interactions", "drug-interaction-service/app/interaction_checker.py")
+labels = load("labels", "drug-interaction-service/app/fda_labels.py")
 
 
 def table(path):
@@ -53,6 +58,26 @@ MODEL = np.load(ROOT / "deploy/model.npz")
 INDEX = {s: i for i, s in enumerate(LABELS["symptoms"])}
 
 
+# the training data has typos in some names
+DISPLAY = {
+    "(vertigo) Paroymsal  Positional Vertigo": "Paroxysmal positional vertigo", "Dimorphic hemmorhoids(piles)": "Haemorrhoids (piles)",
+    "Osteoarthristis": "Osteoarthritis", "Peptic ulcer diseae": "Peptic ulcer disease", "hepatitis A": "Hepatitis A",
+}
+
+
+TYPOS = {
+    "cloothing": "clothing", "asprin": "aspirin", "reliver": "reliever", "movment": "movement", "antiboitic": "antibiotic", "alovera": "aloe vera",
+    "vegitables": "vegetables", "fiberous": "fibre", "oinments": "ointments", "poloroid": "polarised", "wash hands through": "wash hands thoroughly",
+    "dont": "don't", "check in pulse": "check the pulse", "mosquitos": "mosquitoes", "otc": "over-the-counter", "detol": "Dettol", "ppe": "a mask and gloves",
+}
+
+
+def fix_typos(text):
+    for wrong, right in TYPOS.items():
+        text = re.sub(rf"\b{wrong}\b", right, text)
+    return text
+
+
 def predict_disease(symptoms):
     x = np.zeros(len(INDEX), "float32")
     x[[INDEX[s] for s in symptoms]] = 1
@@ -60,7 +85,9 @@ def predict_disease(symptoms):
         x = x @ MODEL[f"w{i}"] + MODEL[f"b{i}"]
         if i < 2:
             x = np.maximum(x, 0)
-    return LABELS["diseases"][int(x.argmax())]
+    score = np.exp(x - x.max())
+    score /= score.sum()
+    return [(LABELS["diseases"][i], float(score[i])) for i in np.argsort(-score)[:3]]
 
 
 def db():
@@ -72,6 +99,8 @@ def create_tables():
         con.execute("select pg_advisory_xact_lock(8001)")  # several copies may start at once
         con.execute("create table if not exists health_users(name text primary key, password bytea not null)")
         con.execute("create table if not exists health_history(id bigserial primary key, name text not null, result text not null)")
+        con.execute("alter table health_history add column if not exists details jsonb, add column if not exists created_at timestamptz")
+        con.execute("alter table health_history alter column created_at set default now()")
 
 
 create_tables()
@@ -87,7 +116,7 @@ class Symptoms(BaseModel):
 
 
 class Drugs(BaseModel):
-    drugs: list[str] = Field(max_length=20)
+    drugs: list[Annotated[str, Field(max_length=60)]] = Field(min_length=2, max_length=5)
 
 
 class Chat(BaseModel):
@@ -98,11 +127,16 @@ app = FastAPI(title="Disease Prediction demo")
 
 
 def token(name):
-    exp = datetime.now(timezone.utc) + timedelta(hours=1)
+    exp = datetime.now(timezone.utc) + timedelta(days=7)
     return {"access_token": jwt.encode({"sub": name, "exp": exp}, SECRET, "HS256"), "token_type": "bearer"}
 
 
-def user(raw: str = Depends(OAuth2PasswordBearer(tokenUrl="/api/login"))):
+bearer = OAuth2PasswordBearer(tokenUrl="/api/login", auto_error=False)
+
+
+def user(raw: str | None = Depends(bearer)):
+    if not raw:
+        raise HTTPException(401, "Not authenticated")
     try:
         return jwt.decode(raw, SECRET, algorithms=["HS256"])["sub"]
     except (JWTError, KeyError):
@@ -137,31 +171,47 @@ def symptoms():
 
 
 @app.post("/api/predict")
-def predict(body: Symptoms, name: str = Depends(user)):
+def predict(body: Symptoms, raw: str | None = Depends(bearer)):
+    name = user(raw) if raw else None  # guests can check symptoms, nothing is saved for them
     if unknown := [s for s in body.symptoms if s not in INDEX]:
         raise HTTPException(422, f"Unknown symptoms: {', '.join(unknown)}")
-    disease = predict_disease(body.symptoms)
+    ranked = predict_disease(body.symptoms)
+    disease = ranked[0][0]
     key = disease.strip().lower()
     description = (DESCRIPTION.get(key) or ["No description available."])[0]
-    precautions = PRECAUTION.get(key, [])
-    drugs = DRUGS.get(key) or ["No drug recommendations found."]
-    bullets = lambda items: "\n- " + "\n- ".join(items)
-    result = f"🧠 Disease: {disease}\n📖 Description: {description}\n\n🩺 Precautions:{bullets(precautions)}\n\n💊 Recommended Drugs:{bullets(drugs)}\n"
-    with db() as con:
-        con.execute("insert into health_history(name, result) values(%s,%s)", (name, result))
-    return {"disease": disease, "description": description, "precautions": precautions, "drugs": drugs, "result": result}
+    precautions = [fix_typos(p) for p in PRECAUTION.get(key, [])]
+    drugs = DRUGS.get(key) or []
+    out = {
+        "disease": DISPLAY.get(disease, disease.strip()), "score": round(ranked[0][1], 3), "symptoms": body.symptoms,
+        "description": description, "precautions": precautions, "drugs": drugs,
+        "others": [{"disease": DISPLAY.get(d, d.strip()), "score": round(p, 3)} for d, p in ranked[1:] if p >= 0.01],
+    }
+    if name:
+        with db() as con:
+            con.execute("insert into health_history(name, result, details) values(%s,%s,%s)", (name, out["disease"], Jsonb(out)))
+    return {**out, "saved": bool(name)}
 
 
 @app.get("/api/my-history")
 def my_history(name: str = Depends(user)):
     with db() as con:
-        return {"username": name, "history": [r[0] for r in con.execute("select result from health_history where name=%s order by id", (name,))]}
+        rows = con.execute("select id, result, details, created_at from health_history where name=%s order by id desc limit 200", (name,)).fetchall()
+    return {"username": name, "history": [{"id": i, "result": r, "details": d, "created_at": t} for i, r, d, t in rows]}
+
+
+@app.delete("/api/my-history/{item}")
+def delete_history(item: int, name: str = Depends(user)):
+    with db() as con:
+        if not con.execute("delete from health_history where id=%s and name=%s", (item, name)).rowcount:
+            raise HTTPException(404, "Not found")
+    return {"deleted": item}
 
 
 @app.post("/api/check-interactions")
 def check(body: Drugs):
-    found = interactions.check_interactions(body.drugs)
-    return {"interactions_found": len(found), "details": found or "No known harmful interactions"}
+    drugs = list(dict.fromkeys(d.strip() for d in body.drugs if d.strip()))
+    with ThreadPoolExecutor(5) as pool:
+        return {"pairs": list(pool.map(lambda p: labels.check_pair(*p), combinations(drugs, 2)))}
 
 
 @app.post("/api/chat")

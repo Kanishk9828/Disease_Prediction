@@ -3,7 +3,7 @@ WORKDIR /web
 COPY frontend/package*.json ./
 RUN npm ci
 COPY frontend .
-RUN REACT_APP_SAME_ORIGIN=1 npm run build
+RUN npm run build
 
 FROM python:3.12-slim
 WORKDIR /app

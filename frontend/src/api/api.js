@@ -1,122 +1,32 @@
-// import axios from "axios";
-
-// const API_BASE = process.env.REACT_APP_API_BASE;
-// export const AUTH_API = "http://localhost:8002";  // adjust if needed
-
-
-// export const loginUser = async (credentials) => {
-//     const res = await axios.post(`${AUTH_API}/login`, credentials, {
-//       headers: { "Content-Type": "application/x-www-form-urlencoded" },
-//     });
-//     return res.data;
-// };
-
-// export const signupUser = async (userData) => {
-//   const res = await axios.post("http://localhost:8002/signup", userData, {
-//     headers: { "Content-Type": "application/json" }
-//   });
-//   return res.data;
-// };
-
-
-// const BASE_URL = "http://localhost:8000";
-
-// export const predictDisease = async (token, symptoms) => {
-//   const res = await axios.post(
-//     `${BASE_URL}/predict`,
-//     { symptoms },
-//     {
-//       headers: {
-//         Authorization: `Bearer ${token}`,
-//         "Content-Type": "application/json",
-//       },
-//     }
-//   );
-//   return res.data;
-// };
-  
-
-// export const getHistory = async (token) => {
-//   const res = await axios.get(`${API_BASE}/my-history`, {
-//     headers: { Authorization: `Bearer ${token}` },
-//   });
-//   return res.data;
-// };
-
-// export const getSymptoms = async () => {
-//   const res = await axios.get("http://localhost:8000/symptoms");
-//   return res.data;
-// };
-  
 import axios from "axios";
 
-// one address (under /api) when a single server hosts everything, separate ports in development
-export const at = (port, path) => (process.env.REACT_APP_SAME_ORIGIN ? `/api${path}` : `http://localhost:${port}${path}`);
+// In development, package.json proxies /api to `uvicorn deploy.server:app --port 8000`
+const api = axios.create({ baseURL: "/api" });
 
-export const signupUser = async ({ username, password }) => {
-  const response = await axios.post(at(8002, "/signup"), {
-    username,
-    password,
-  }, {
-    headers: {
-      "Content-Type": "application/json"
-    }
-  });
-  return response.data;
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("token");
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+// An expired login turns the visitor back into a guest
+api.interceptors.response.use(undefined, (err) => {
+  if (err.response?.status === 401 && localStorage.getItem("token")) {
+    localStorage.removeItem("token");
+    window.dispatchEvent(new Event("signed-out"));
+  }
+  throw err;
+});
+
+export const messageOf = (err, fallback) => {
+  const detail = err?.response?.data?.detail;
+  return typeof detail === "string" ? detail : detail?.[0]?.msg || fallback;
 };
 
-
-export const loginUser = async (form) => {
-  const res = await axios.post(at(8002, "/login"), form, {
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded"
-    }
-  });
-  return res.data;
-};
-
-
-export const getSymptoms = async () => {
-  const res = await axios.get(at(8000, "/symptoms"));
-  return res.data.symptoms;
-};
-// export const getHistory = async (token) => {
-//   if (!token) return { history: [] }; // Prevent request
-//   const res = await axios.get("http://localhost:8000/my-history", {
-//     headers: { Authorization: `Bearer ${token}` },
-//   });
-//   return res.data;
-// };
-
-
-export const getHistory = async (token) => {
-  const res = await axios.get(at(8000, "/my-history"), {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
-  return res.data;
-};
-
-// ✅ Corrected export
-export const predictDisease = async (token, symptoms) => {
-  const res = await axios.post(
-    at(8000, "/predict"),
-    { symptoms },
-    {
-      headers: {
-        Authorization: `Bearer ${token}`, // ✅ this is required
-      },
-    }
-  );
-  return res.data;
-};
-
-export const checkDrugInteractions = async (drugList) => {
-  const res = await axios.post(at(8003, "/check-interactions"), {
-    drugs: drugList,
-  });
-  return res.data;
-};
-
-
+export const signupUser = (username, password) => api.post("/signup", { username, password }).then((r) => r.data);
+export const loginUser = (username, password) => api.post("/login", new URLSearchParams({ username, password })).then((r) => r.data);
+export const predictDisease = (symptoms) => api.post("/predict", { symptoms }).then((r) => r.data);
+export const getHistory = () => api.get("/my-history").then((r) => r.data.history);
+export const deleteHistory = (id) => api.delete(`/my-history/${id}`);
+export const checkDrugInteractions = (drugs) => api.post("/check-interactions", { drugs }).then((r) => r.data.pairs);
+export const ask = (query) => api.post("/chat", { query }).then((r) => r.data.reply);

@@ -1,4 +1,6 @@
-import 'bootstrap/dist/css/bootstrap.min.css';
+import "@fontsource-variable/instrument-sans";
+import "./index.css";
+import "@fontsource-variable/newsreader";
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';

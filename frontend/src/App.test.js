@@ -1,8 +1,8 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { GROUPS, label } from "./lib/symptoms";
+import { symptoms } from "../../deploy/labels.json";
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+test("every symptom the model knows is offered once, with its own label", () => {
+  const keys = GROUPS.flatMap(([, k]) => k);
+  expect([...keys].sort()).toEqual([...symptoms].sort());
+  expect(new Set(keys.map(label)).size).toBe(keys.length);
 });

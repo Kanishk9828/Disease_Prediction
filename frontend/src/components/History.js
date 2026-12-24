@@ -1,138 +1,47 @@
-// import { useEffect, useState } from "react";
-// import { getHistory } from "../api/api";
-
-// export default function History({ token }) {
-//   const [history, setHistory] = useState([]);
-
-//   useEffect(() => {
-//     if (!token) return; // ✅ Don’t fetch if token is missing
-  
-//     getHistory(token)
-//       .then((res) => {
-//         setHistory(res.history);
-//       })
-//       .catch((err) => {
-//         console.error("❌ Failed to fetch history:", err);
-//       });
-//   }, [token]);
-  
-//   return (
-//     <div className="container mt-4">
-//       <h4>📜 Prediction History</h4>
-//       {history.map((entry, i) => (
-//         <div key={i} className="alert alert-secondary">
-//           <pre>{entry}</pre>
-//         </div>
-//       ))}
-//     </div>
-//   );
-// }
-// import { useEffect, useState } from "react";
-// import { getHistory } from "../api/api";
-// import { useNavigate } from "react-router-dom";
-
-// export default function History({ token }) {
-//   const [history, setHistory] = useState([]);
-//   const [search, setSearch] = useState("");
-//   const nav = useNavigate();
-
-//   useEffect(() => {
-//     if (!token) {
-//       nav("/login");
-//     } else {
-//       getHistory(token)
-//         .then((res) => {
-//           setHistory(res.history.reverse());
-//         })
-//         .catch((err) => {
-//           console.error("❌ Failed to fetch history:", err);
-//         });
-//     }
-//   }, [token, nav]);
-
-//   const filteredHistory = history.filter((entry) =>
-//     entry.toLowerCase().includes(search.toLowerCase())
-//   );
-
-//   return (
-//     <div className="container mt-4">
-//       <h4 className="mb-3">📜 Prediction History</h4>
-
-//       <input
-//         className="form-control mb-3"
-//         placeholder="🔍 Search disease or symptom"
-//         value={search}
-//         onChange={(e) => setSearch(e.target.value)}
-//       />
-
-//       {filteredHistory.length === 0 ? (
-//         <p>No matching records found.</p>
-//       ) : (
-//         filteredHistory.map((entry, i) => (
-//           <div key={i} className="card mb-3 shadow-sm">
-//             <div className="card-body">
-//               <pre className="mb-0" style={{ whiteSpace: "pre-wrap" }}>{entry}</pre>
-//             </div>
-//           </div>
-//         ))
-//       )}
-//     </div>
-//   );
-// }
-
 import { useEffect, useState } from "react";
-import { getHistory } from "../api/api";
+import { Link } from "react-router-dom";
+import { Trash2 } from "lucide-react";
+import { deleteHistory, getHistory, messageOf } from "../api/api";
+import { label } from "../lib/symptoms";
+import Result, { isClear } from "./Result";
+
+const when = (t) => new Date(t).toLocaleString(undefined, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
 
 export default function History({ token }) {
-  const [history, setHistory] = useState([]);
-  const [searchTerm, setSearchTerm] = useState("");
+  const [items, setItems] = useState(null);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!token) return;
-
-    getHistory(token)
-      .then((res) => {
-        setHistory(res.history || []);
-      })
-      .catch((err) => {
-        console.error("❌ Failed to fetch history:", err);
-      });
+    if (token) getHistory().then(setItems).catch((err) => setError(messageOf(err, "Could not load your history. Try again in a moment.")));
   }, [token]);
 
-  const filtered = history.filter((entry) =>
-    typeof entry === "string"
-      ? entry.toLowerCase().includes(searchTerm.toLowerCase())
-      : JSON.stringify(entry).toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const remove = async (id) => {
+    try {
+      await deleteHistory(id);
+      setItems((now) => now.filter((i) => i.id !== id));
+    } catch (err) {
+      setError(messageOf(err, "Could not delete that check."));
+    }
+  };
 
   return (
-    <div className="container mt-4">
-      <h4>📜 Prediction History</h4>
-
-      <input
-        type="text"
-        className="form-control my-3"
-        placeholder="🔍 Search history..."
-        value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
-      />
-
-      {filtered.length === 0 ? (
-        <p className="text-muted">No history found.</p>
-      ) : (
-        filtered.map((entry, i) => (
-          <div key={i} className="alert alert-secondary">
-            <pre>{typeof entry === "string" ? entry : entry?.result || JSON.stringify(entry, null, 2)}</pre>
-            {entry.timestamp && (
-              <div className="text-end text-muted small">
-                🕒 {new Date(entry.timestamp).toLocaleString()}
-              </div>
-            )}
-          </div>
-        ))
-      )}
+    <div className="page">
+      <h1>Your past checks</h1>
+      {!token && <p className="empty"><Link to="/login">Log in</Link> or <Link to="/signup">create an account</Link> and your checks will be kept here</p>}
+      {error && <p className="error" role="alert">{error}</p>}
+      {token && !items && !error && <p className="empty">Loading</p>}
+      {items?.length === 0 && <p className="empty">Nothing here yet. <Link to="/">Check some symptoms</Link> and the result will be saved.</p>}
+      {items?.map((item) => (
+        <details className="entry" key={item.id}>
+          <summary>
+            <span className="entry-name">{(item.details && (isClear(item.details) ? item.details.disease : "No clear match")) || item.result.match(/Disease: (.*)/)?.[1] || "Earlier check"}</span>
+            <span className="entry-what">{item.details?.symptoms.map(label).join(", ")}</span>
+            <time className="num">{item.created_at ? when(item.created_at) : "Earlier"}</time>
+          </summary>
+          {item.details ? <Result result={item.details} /> : <pre>{item.result}</pre>}
+          <button type="button" className="btn quiet" onClick={() => remove(item.id)}><Trash2 size={16} strokeWidth={1.5} aria-hidden="true" />Delete this check</button>
+        </details>
+      ))}
     </div>
   );
 }
-
-
