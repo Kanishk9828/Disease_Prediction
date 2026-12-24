@@ -3,7 +3,11 @@ import { Link } from "react-router-dom";
 import { Check, Search, X } from "lucide-react";
 import { messageOf, predictDisease } from "../api/api";
 import { GROUPS, URGENT, label } from "../lib/symptoms";
+import Body from "./Body";
 import Result, { Urgent } from "./Result";
+
+const areaId = (name) => `area-${name.replace(/\W+/g, "-").toLowerCase()}`;
+const show = (el, block) => el?.scrollIntoView({ block, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 
 export default function Predict({ token }) {
   const [selected, setSelected] = useState([]);
@@ -30,7 +34,7 @@ export default function Predict({ token }) {
     setError("");
     try {
       setResult(await predictDisease(selected));
-      requestAnimationFrame(() => sheet.current?.scrollIntoView({ block: "start", behavior: "smooth" }));
+      requestAnimationFrame(() => show(sheet.current, "start"));
     } catch (err) {
       setError(messageOf(err, "Could not check your symptoms. Try again in a moment."));
     } finally {
@@ -40,6 +44,10 @@ export default function Predict({ token }) {
 
   return (
     <div className="checker">
+      <Body groups={GROUPS} selected={selected} onPick={(name) => {
+        setSearch("");
+        requestAnimationFrame(() => show(document.getElementById(areaId(name)), "start"));
+      }} />
       <section>
         <h1>What are you feeling?</h1>
         <p className="lead">Pick everything that applies. Three or more gives a more useful match.</p>
@@ -48,7 +56,7 @@ export default function Predict({ token }) {
           <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search symptoms" aria-label="Search symptoms" />
         </label>
         {groups.map(([name, keys]) => (
-          <fieldset key={name}>
+          <fieldset key={name} id={areaId(name)}>
             <legend>{name}</legend>
             <div className="chips">
               {keys.map((key) => {

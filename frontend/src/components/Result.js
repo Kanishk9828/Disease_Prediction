@@ -19,6 +19,7 @@ export default function Result({ result }) {
   const clear = isClear(result);
   return (
     <div className="result">
+      <svg className="pulse" viewBox="0 0 350 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 20h110l8-8 8 8h12l6 6 10-24 10 34 8-16h14l10-10 10 10h144" /></svg>
       {URGENT_RESULTS.includes(result.disease) && (
         <Urgent>This can be life-threatening. If it might be happening now, call your local emergency number.</Urgent>
       )}

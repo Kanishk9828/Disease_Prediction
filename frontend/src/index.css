@@ -46,7 +46,43 @@ footer { padding: 24px 32px; border-top: 1px solid var(--line); color: var(--mut
 .search:focus-within, .tokens:focus-within { outline: 2px solid var(--teal); outline-offset: 2px; }
 ::placeholder { color: var(--muted); opacity: 1; }
 
-.checker { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 64px; align-items: start; }
+.checker { display: grid; grid-template-columns: 176px minmax(0, 1fr) 360px; gap: 48px; align-items: start; }
+fieldset { scroll-margin-top: 8px; }
+
+/* the body lights up where the picked symptoms are */
+.body { position: sticky; top: 24px; }
+.body svg { display: block; height: 320px; margin: 0 auto 16px; overflow: visible; }
+.body g { cursor: pointer; }
+.body path { fill: var(--raised); stroke: rgba(31, 27, 22, 0.2); stroke-width: 1.5; stroke-linejoin: round; transition: fill 300ms var(--ease), stroke 300ms var(--ease); }
+.body g:hover path { fill: #dcd3c4; }
+.body .general path { stroke: var(--teal); }
+.body g.on path { fill: var(--teal); stroke: var(--teal); }
+.body g.on { transform-box: fill-box; transform-origin: center; animation: beat 500ms var(--ease); }
+.body ul { list-style: none; margin: 0; padding: 0; }
+.body button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 28px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--muted); font-size: 13px; line-height: 20px; text-align: left; cursor: pointer; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+.body button:hover { background: var(--raised); color: var(--ink); }
+.body button.on { color: var(--teal); font-weight: 500; }
+.body .num { animation: beat 300ms var(--ease); }
+
+.pulse { display: block; width: 100%; height: 40px; margin-bottom: 8px; }
+.pulse path { fill: none; stroke: var(--teal); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 1; animation: draw 1100ms ease-out both; }
+
+@keyframes beat { 40% { transform: scale(1.06); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes write { from { opacity: 0; transform: translateX(-12px); } }
+main > * { animation: rise 280ms var(--ease) backwards; }
+.lines li:not([aria-hidden]) { animation: write 220ms var(--ease); }
+.chip svg { animation: beat 220ms var(--ease); }
+.match .bar i { animation: grow 700ms var(--ease) 200ms backwards; }
+.match:nth-child(2) .bar i { animation-delay: 300ms; }
+.match:nth-child(3) .bar i { animation-delay: 400ms; }
+.result > :not(.pulse) { animation: rise 320ms var(--ease) 120ms backwards; }
+.pair, .answer { animation: rise 320ms var(--ease) backwards; }
+.pair:nth-child(2) { animation-delay: 80ms; }
+.pair:nth-child(3) { animation-delay: 160ms; }
+.pair:nth-child(n + 4) { animation-delay: 240ms; }
 fieldset { border: 0; margin: 0; padding: 24px 0 0; min-width: 0; }
 legend { padding: 0; font-weight: 500; float: left; width: 100%; margin-bottom: 8px; }
 .chips { clear: both; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -121,10 +157,13 @@ cite { display: block; margin-top: 8px; font-style: normal; font-size: 13px; col
   .top nav a, .link, .chip { min-height: 44px; }
   footer { padding: 24px 16px; }
   h1 { font-size: 32px; line-height: 36px; }
-  .checker { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .checker { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .body { position: static; order: 0; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; }
+  .body svg { height: 300px; margin: 0; max-width: 112px; }
+  .body button { min-height: 32px; font-size: 14px; }
   .sheet { position: static; max-height: none; padding: 16px; }
   .lines button, .token button { width: 44px; height: 44px; }
   .entry summary { grid-template-columns: 1fr auto; gap: 4px 16px; }
   .entry-what { grid-column: 1 / -1; grid-row: 2; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
