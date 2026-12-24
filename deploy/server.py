@@ -165,7 +165,7 @@ def login(form: OAuth2PasswordRequestForm = Depends()):
     return token(form.username)
 
 
-@app.get("/api/symptoms")
+@app.get("/api/symptoms", dependencies=[Depends(user)])
 def symptoms():
     return {"symptoms": LABELS["symptoms"]}
 
@@ -205,14 +205,14 @@ def delete_history(item: int, name: str = Depends(user)):
     return {"deleted": item}
 
 
-@app.post("/api/check-interactions")
+@app.post("/api/check-interactions", dependencies=[Depends(user)])
 def check(body: Drugs):
     drugs = list(dict.fromkeys(d.strip() for d in body.drugs if d.strip()))
     with ThreadPoolExecutor(5) as pool:
         return {"pairs": list(pool.map(lambda p: labels.check_pair(*p), combinations(drugs, 2)))}
 
 
-@app.post("/api/chat")
+@app.post("/api/chat", dependencies=[Depends(user)])
 def chat(body: Chat):
     query = body.query.strip()
     category = detector.detect_category_llm(query)

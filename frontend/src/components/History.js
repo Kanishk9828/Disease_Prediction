@@ -7,13 +7,13 @@ import Result, { isClear } from "./Result";
 
 const when = (t) => new Date(t).toLocaleString(undefined, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
 
-export default function History({ token }) {
+export default function History() {
   const [items, setItems] = useState(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (token) getHistory().then(setItems).catch((err) => setError(messageOf(err, "Could not load your history. Try again in a moment.")));
-  }, [token]);
+    getHistory().then(setItems).catch((err) => setError(messageOf(err, "Could not load your history. Try again in a moment.")));
+  }, []);
 
   const remove = async (id) => {
     try {
@@ -27,9 +27,8 @@ export default function History({ token }) {
   return (
     <div className="page">
       <h1>Your past checks</h1>
-      {!token && <p className="empty"><Link to="/login">Log in</Link> or <Link to="/signup">create an account</Link> and your checks will be kept here</p>}
       {error && <p className="error" role="alert">{error}</p>}
-      {token && !items && !error && <p className="empty">Loading</p>}
+      {!items && !error && <p className="empty">Loading</p>}
       {items?.length === 0 && <p className="empty">Nothing here yet. <Link to="/">Check some symptoms</Link> and the result will be saved.</p>}
       {items?.map((item) => (
         <details className="entry" key={item.id}>

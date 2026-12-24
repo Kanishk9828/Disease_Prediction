@@ -9,7 +9,7 @@ import Result, { Urgent } from "./Result";
 const areaId = (name) => `area-${name.replace(/\W+/g, "-").toLowerCase()}`;
 const show = (el, block) => el?.scrollIntoView({ block, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 
-export default function Predict({ token, selected, setSelected }) {
+export default function Predict({ selected, setSelected }) {
   const [search, setSearch] = useState("");
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
@@ -48,9 +48,7 @@ export default function Predict({ token, selected, setSelected }) {
     }
   };
 
-  const checkButton = token
-    ? <button type="button" className="btn" onClick={check} disabled={!selected.length || loading}>{loading ? "Checking" : "Check symptoms"}</button>
-    : <Link className="btn" to="/login">Log in to check</Link>;
+  const checkButton = <button type="button" className="btn" onClick={check} disabled={!selected.length || loading}>{loading ? "Checking" : "Check symptoms"}</button>;
 
   return (
     <div className="checker">
