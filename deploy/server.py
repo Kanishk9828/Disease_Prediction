@@ -171,8 +171,7 @@ def symptoms():
 
 
 @app.post("/api/predict")
-def predict(body: Symptoms, raw: str | None = Depends(bearer)):
-    name = user(raw) if raw else None  # guests can check symptoms, nothing is saved for them
+def predict(body: Symptoms, name: str = Depends(user)):
     if unknown := [s for s in body.symptoms if s not in INDEX]:
         raise HTTPException(422, f"Unknown symptoms: {', '.join(unknown)}")
     ranked = predict_disease(body.symptoms)
@@ -186,10 +185,9 @@ def predict(body: Symptoms, raw: str | None = Depends(bearer)):
         "description": description, "precautions": precautions, "drugs": drugs,
         "others": [{"disease": DISPLAY.get(d, d.strip()), "score": round(p, 3)} for d, p in ranked[1:] if p >= 0.01],
     }
-    if name:
-        with db() as con:
-            con.execute("insert into health_history(name, result, details) values(%s,%s,%s)", (name, out["disease"], Jsonb(out)))
-    return {**out, "saved": bool(name)}
+    with db() as con:
+        con.execute("insert into health_history(name, result, details) values(%s,%s,%s)", (name, out["disease"], Jsonb(out)))
+    return {**out, "saved": True}
 
 
 @app.get("/api/my-history")

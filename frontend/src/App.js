@@ -9,7 +9,11 @@ import Predict from "./components/Predict";
 export default function App() {
   const [token, setToken] = useState(() => localStorage.getItem("token"));
 
+  // kept here so picks survive the trip to the login page
+  const [selected, setSelected] = useState([]);
+
   const signOut = () => {
+    setSelected([]);
     localStorage.removeItem("token");
     setToken(null);
   };
@@ -34,7 +38,7 @@ export default function App() {
       </header>
       <main>
         <Routes>
-          <Route path="/" element={<Predict token={token} />} />
+          <Route path="/" element={<Predict key={token} token={token} selected={selected} setSelected={setSelected} />} />
           <Route path="/interactions" element={<DrugInteractions />} />
           <Route path="/chatbot" element={<Ask />} />
           <Route path="/history" element={<History key={token} token={token} />} />

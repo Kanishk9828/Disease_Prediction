@@ -9,13 +9,13 @@ import Result, { Urgent } from "./Result";
 const areaId = (name) => `area-${name.replace(/\W+/g, "-").toLowerCase()}`;
 const show = (el, block) => el?.scrollIntoView({ block, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 
-export default function Predict({ token }) {
-  const [selected, setSelected] = useState([]);
+export default function Predict({ token, selected, setSelected }) {
   const [search, setSearch] = useState("");
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const sheet = useRef(null);
+  const sheetBody = useRef(null);
 
   const groups = useMemo(() => {
     const words = search.toLowerCase().split(/\s+/).filter(Boolean);
@@ -34,13 +34,23 @@ export default function Predict({ token }) {
     setError("");
     try {
       setResult(await predictDisease(selected));
-      requestAnimationFrame(() => show(sheet.current, "start"));
+      requestAnimationFrame(() => {
+        show(sheet.current, "start");
+        // the card scrolls on its own, so bring the result up past a long symptom list
+        const body = sheetBody.current;
+        const top = body?.querySelector(".result")?.offsetTop;
+        if (top) body.scrollTop = top - body.offsetTop;
+      });
     } catch (err) {
       setError(messageOf(err, "Could not check your symptoms. Try again in a moment."));
     } finally {
       setLoading(false);
     }
   };
+
+  const checkButton = token
+    ? <button type="button" className="btn" onClick={check} disabled={!selected.length || loading}>{loading ? "Checking" : "Check symptoms"}</button>
+    : <Link className="btn" to="/login">Log in to check</Link>;
 
   return (
     <div className="checker">
@@ -79,35 +89,38 @@ export default function Predict({ token }) {
           <span>Your symptoms</span>
           <span className="num">{selected.length || "None yet"}</span>
         </div>
-        {selected.some((k) => URGENT.includes(k)) && !result && (
-          <Urgent>Some of these can be an emergency. If they are sudden or severe, call your local emergency number now.</Urgent>
-        )}
-        <ol className="lines">
-          {selected.map((key) => (
-            <li key={key}>
-              {label(key)}
-              <button type="button" onClick={() => toggle(key)} aria-label={`Remove ${label(key)}`}><X size={16} strokeWidth={1.5} /></button>
-            </li>
-          ))}
-          {Array.from({ length: Math.max(0, 4 - selected.length) }, (_, i) => <li key={i} aria-hidden="true" />)}
-        </ol>
-        {result ? (
-          <>
-            <Result result={result} />
-            {result.saved ? <p className="note">Saved to your <Link to="/history">history</Link></p>
-              : !token && <p className="note"><Link to="/signup">Create an account</Link> to keep a history of your checks</p>}
+        <div className="sheet-body" ref={sheetBody}>
+          {selected.some((k) => URGENT.includes(k)) && !result && (
+            <Urgent>Some of these can be an emergency. If they are sudden or severe, call your local emergency number now.</Urgent>
+          )}
+          <ol className="lines">
+            {selected.map((key) => (
+              <li key={key}>
+                {label(key)}
+                <button type="button" onClick={() => toggle(key)} aria-label={`Remove ${label(key)}`}><X size={16} strokeWidth={1.5} /></button>
+              </li>
+            ))}
+            {Array.from({ length: Math.max(0, 4 - selected.length) }, (_, i) => <li key={i} aria-hidden="true" />)}
+          </ol>
+          {result && (
+            <>
+              <Result result={result} />
+              <p className="note">Saved to your <Link to="/history">history</Link></p>
+            </>
+          )}
+        </div>
+        <div className="sheet-foot">
+          {result ? (
             <button type="button" className="btn quiet" onClick={() => { setSelected([]); setResult(null); setSearch(""); }}>Start over</button>
-          </>
-        ) : (
-          <button type="button" className="btn" onClick={check} disabled={!selected.length || loading}>{loading ? "Checking" : "Check symptoms"}</button>
-        )}
-        {error && <p className="error" role="alert">{error}</p>}
+          ) : checkButton}
+          {error && <p className="error" role="alert">{error}</p>}
+        </div>
       </aside>
 
       {selected.length > 0 && !result && (
         <div className="dock">
           <span className="num">{selected.length} picked</span>
-          <button type="button" className="btn" onClick={check} disabled={loading}>{loading ? "Checking" : "Check symptoms"}</button>
+          {checkButton}
         </div>
       )}
     </div>
