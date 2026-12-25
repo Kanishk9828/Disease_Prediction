@@ -28,7 +28,7 @@ export default function Account({ mode, setToken }) {
   return (
     <div className="page narrow">
       <h1>{isNew ? "Keep your checks" : "Welcome back"}</h1>
-      <p className="lead">{isNew ? "An account saves each result so you can look back or show a doctor. No email needed." : "Log in to see your past checks"}</p>
+      <p className="lead">{isNew ? "You need an account to use AI Med. It saves each result so you can look back or show a doctor. No email needed." : "Log in to check your symptoms and see your past checks"}</p>
       <form className="card" onSubmit={submit}>
         <label>Username<input value={username} onChange={(e) => setUsername(e.target.value)} required maxLength={50} autoComplete="username" autoFocus /></label>
         <label>Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={isNew ? 8 : 1} maxLength={72} autoComplete={isNew ? "new-password" : "current-password"} />

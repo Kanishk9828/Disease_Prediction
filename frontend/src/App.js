@@ -9,7 +9,11 @@ import Predict from "./components/Predict";
 export default function App() {
   const [token, setToken] = useState(() => localStorage.getItem("token"));
 
+  // kept here so picks survive logging in again after the login expires
+  const [selected, setSelected] = useState([]);
+
   const signOut = () => {
+    setSelected([]);
     localStorage.removeItem("token");
     setToken(null);
   };
@@ -24,24 +28,34 @@ export default function App() {
     <BrowserRouter>
       <header className="top">
         <Link className="brand" to="/">AI Med</Link>
-        <nav aria-label="Main">
-          <NavLink to="/" end>Symptoms</NavLink>
-          <NavLink to="/interactions">Medicines</NavLink>
-          <NavLink to="/chatbot">Look up</NavLink>
-          <NavLink to="/history">History</NavLink>
-        </nav>
-        {token ? <button type="button" className="link" onClick={signOut}>Log out</button> : <Link className="link" to="/login">Log in</Link>}
+        {token && (
+          <>
+            <nav aria-label="Main">
+              <NavLink to="/" end>Symptoms</NavLink>
+              <NavLink to="/interactions">Medicines</NavLink>
+              <NavLink to="/chatbot">Look up</NavLink>
+              <NavLink to="/history">History</NavLink>
+            </nav>
+            <button type="button" className="link" onClick={signOut}>Log out</button>
+          </>
+        )}
       </header>
       <main>
-        <Routes>
-          <Route path="/" element={<Predict token={token} />} />
-          <Route path="/interactions" element={<DrugInteractions />} />
-          <Route path="/chatbot" element={<Ask />} />
-          <Route path="/history" element={<History key={token} token={token} />} />
-          <Route path="/login" element={<Account key="login" mode="login" setToken={setToken} />} />
-          <Route path="/signup" element={<Account key="signup" mode="signup" setToken={setToken} />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        {token ? (
+          <Routes>
+            <Route path="/" element={<Predict selected={selected} setSelected={setSelected} />} />
+            <Route path="/interactions" element={<DrugInteractions />} />
+            <Route path="/chatbot" element={<Ask />} />
+            <Route path="/history" element={<History />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        ) : (
+          <Routes>
+            <Route path="/login" element={<Account key="login" mode="login" setToken={setToken} />} />
+            <Route path="/signup" element={<Account key="signup" mode="signup" setToken={setToken} />} />
+            <Route path="*" element={<Navigate to="/login" replace />} />
+          </Routes>
+        )}
       </main>
       <footer>A student project, not medical advice. The match comes from a small model trained on example data. See a doctor about anything that worries you.</footer>
     </BrowserRouter>

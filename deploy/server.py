@@ -165,14 +165,13 @@ def login(form: OAuth2PasswordRequestForm = Depends()):
     return token(form.username)
 
 
-@app.get("/api/symptoms")
+@app.get("/api/symptoms", dependencies=[Depends(user)])
 def symptoms():
     return {"symptoms": LABELS["symptoms"]}
 
 
 @app.post("/api/predict")
-def predict(body: Symptoms, raw: str | None = Depends(bearer)):
-    name = user(raw) if raw else None  # guests can check symptoms, nothing is saved for them
+def predict(body: Symptoms, name: str = Depends(user)):
     if unknown := [s for s in body.symptoms if s not in INDEX]:
         raise HTTPException(422, f"Unknown symptoms: {', '.join(unknown)}")
     ranked = predict_disease(body.symptoms)
@@ -186,10 +185,9 @@ def predict(body: Symptoms, raw: str | None = Depends(bearer)):
         "description": description, "precautions": precautions, "drugs": drugs,
         "others": [{"disease": DISPLAY.get(d, d.strip()), "score": round(p, 3)} for d, p in ranked[1:] if p >= 0.01],
     }
-    if name:
-        with db() as con:
-            con.execute("insert into health_history(name, result, details) values(%s,%s,%s)", (name, out["disease"], Jsonb(out)))
-    return {**out, "saved": bool(name)}
+    with db() as con:
+        con.execute("insert into health_history(name, result, details) values(%s,%s,%s)", (name, out["disease"], Jsonb(out)))
+    return {**out, "saved": True}
 
 
 @app.get("/api/my-history")
@@ -207,14 +205,14 @@ def delete_history(item: int, name: str = Depends(user)):
     return {"deleted": item}
 
 
-@app.post("/api/check-interactions")
+@app.post("/api/check-interactions", dependencies=[Depends(user)])
 def check(body: Drugs):
     drugs = list(dict.fromkeys(d.strip() for d in body.drugs if d.strip()))
     with ThreadPoolExecutor(5) as pool:
         return {"pairs": list(pool.map(lambda p: labels.check_pair(*p), combinations(drugs, 2)))}
 
 
-@app.post("/api/chat")
+@app.post("/api/chat", dependencies=[Depends(user)])
 def chat(body: Chat):
     query = body.query.strip()
     category = detector.detect_category_llm(query)
